@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Java Engineering OS</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e0f;--bg2:#141416;--bg3:#1a1a1d;--bg4:#222226;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);--text:#e8e6e1;--text2:#9e9b94;--text3:#6b6865;--accent:#c8a96e;--green:#5a9e6f;--green-bg:rgba(90,158,111,0.12);--red:#c25959;--red-bg:rgba(194,89,89,0.12);--blue:#5a82b4;--blue-bg:rgba(90,130,180,0.12);--purple:#8b72c8;--purple-bg:rgba(139,114,200,0.12);--amber:#c8943a;--amber-bg:rgba(200,148,58,0.12);--font-sans:'DM Sans',sans-serif;--font-mono:'IBM Plex Mono',monospace;--font-serif:'Fraunces',serif;--radius:8px;--radius-lg:12px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.7;min-height:100vh}
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;min-width:260px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-logo .wordmark{font-family:var(--font-serif);font-size:17px;font-weight:500;color:var(--accent);letter-spacing:-0.02em}
+.sidebar-logo .sub{font-size:11px;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+.nav-section{padding:12px 0 4px}
+.nav-section-label{font-size:10px;font-family:var(--font-mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;padding:0 20px 6px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 20px;cursor:pointer;color:var(--text2);font-size:13.5px;transition:all 0.15s;border-left:2px solid transparent;text-decoration:none}
+.nav-item:hover{color:var(--text);background:var(--bg3)}
+.nav-item.active{color:var(--accent);background:rgba(200,169,110,0.08);border-left-color:var(--accent)}
+.nav-item .dot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0}
+.nav-item.active .dot{background:var(--accent)}
+.main{margin-left:260px;flex:1;min-height:100vh}
+.page{display:none;padding:40px 48px;max-width:900px}
+.page.active{display:block}
+h1{font-family:var(--font-serif);font-size:32px;font-weight:500;color:var(--text);letter-spacing:-0.03em;line-height:1.2;margin-bottom:8px}
+h2{font-size:19px;font-weight:500;color:var(--text);margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:11px;font-weight:500;color:var(--accent);margin:20px 0 8px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.05em}
+p{margin-bottom:12px;color:var(--text2)}
+strong{color:var(--text);font-weight:500}
+.page-header{margin-bottom:32px}
+.page-tag{font-family:var(--font-mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px}
+.subtitle{font-size:15px;color:var(--text2);margin-top:8px;line-height:1.5}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-family:var(--font-mono);font-weight:500}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-red{background:var(--red-bg);color:var(--red)}
+.tag-blue{background:var(--blue-bg);color:var(--blue)}
+.tag-amber{background:var(--amber-bg);color:var(--amber)}
+.tag-purple{background:var(--purple-bg);color:var(--purple)}
+code,.code{font-family:var(--font-mono);font-size:12.5px;background:var(--bg4);padding:1px 6px;border-radius:4px;color:var(--accent)}
+pre{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;overflow-x:auto;margin:12px 0 20px;font-family:var(--font-mono);font-size:12.5px;color:#c9c5bc;line-height:1.6}
+pre .comment{color:var(--text3)}
+pre .kw{color:var(--blue)}
+pre .str{color:var(--green)}
+pre .type{color:var(--purple)}
+pre .method{color:var(--accent)}
+.callout{border-left:3px solid var(--accent);background:rgba(200,169,110,0.06);padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;margin:16px 0}
+.callout-danger{border-left-color:var(--red);background:rgba(194,89,89,0.06)}
+.callout-info{border-left-color:var(--blue);background:rgba(90,130,180,0.06)}
+.callout-success{border-left-color:var(--green);background:rgba(90,158,111,0.06)}
+.callout p{margin-bottom:0;font-size:14px}
+.callout strong{color:var(--accent)}
+.callout-danger strong{color:var(--red)}
+.callout-info strong{color:var(--blue)}
+.callout-success strong{color:var(--green)}
+.q-block{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:12px;overflow:hidden}
+.q-question{padding:14px 20px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background 0.15s}
+.q-question:hover{background:var(--bg4)}
+.q-question .q-num{font-family:var(--font-mono);font-size:11px;color:var(--accent);flex-shrink:0}
+.q-chevron{color:var(--text3);font-size:18px;transition:transform 0.2s;flex-shrink:0}
+.q-block.open .q-chevron{transform:rotate(180deg)}
+.q-answer{display:none;padding:0 20px 16px;border-top:1px solid var(--border);font-size:14px;color:var(--text2)}
+.q-block.open .q-answer{display:block}
+.q-answer p{margin-bottom:8px}
+.q-answer p:last-child{margin-bottom:0}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.dash-metric{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px}
+.dash-metric-label{font-size:11px;font-family:var(--font-mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.dash-metric-value{font-size:28px;font-weight:500;font-family:var(--font-serif);color:var(--accent);line-height:1}
+.dash-metric-sub{font-size:12px;color:var(--text3);margin-top:4px}
+.progress-bar-wrap{background:var(--bg4);border-radius:4px;height:6px;margin-top:8px;overflow:hidden}
+.progress-bar{height:100%;border-radius:4px;background:var(--accent);transition:width 0.4s}
+.check-group{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.check-item{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text2);cursor:pointer}
+.check-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.check-item.checked{color:var(--text3);text-decoration:line-through}
+.routine-block{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:20px}
+.routine-time{font-family:var(--font-mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.routine-title{font-size:16px;font-weight:500;margin-bottom:12px}
+.routine-steps{list-style:none}
+.routine-steps li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text2);display:flex;align-items:flex-start;gap:10px}
+.routine-steps li:last-child{border-bottom:none}
+.step-num{font-family:var(--font-mono);font-size:11px;color:var(--text3);min-width:28px;padding-top:2px}
+.topic-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.topic-btn{padding:6px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--text2);cursor:pointer;transition:all 0.15s;font-family:var(--font-mono)}
+.topic-btn:hover,.topic-btn.active{background:rgba(200,169,110,0.1);border-color:var(--accent);color:var(--accent)}
+.confidence-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin-bottom:8px}
+.conf-label{font-size:13px;color:var(--text2)}
+.conf-checks{display:flex;gap:6px;flex-wrap:wrap}
+.conf-check{font-size:11px;font-family:var(--font-mono);padding:3px 10px;border-radius:20px;cursor:pointer;border:1px solid var(--border);color:var(--text3);background:var(--bg4);transition:all 0.15s;user-select:none}
+.conf-check:hover{border-color:var(--accent);color:var(--accent)}
+.conf-check.checked{background:rgba(200,169,110,0.12);border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:13.5px}
+th{text-align:left;padding:8px 12px;font-weight:500;font-size:11px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);border-bottom:1px solid var(--border)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+tr:last-child td{border-bottom:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.concept-section{margin-bottom:28px}
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.revision-strip{background:var(--bg4);border-radius:var(--radius);padding:12px 16px;font-family:var(--font-mono);font-size:12px;color:var(--text3);margin-top:24px;line-height:1.8}
+.revision-strip strong{color:var(--accent)}
+ul.bullets,ol.steps{padding-left:20px;margin-bottom:12px}
+ul.bullets li,ol.steps li{color:var(--text2);font-size:14px;margin-bottom:5px;line-height:1.6}
+ul.bullets li strong,ol.steps li strong{color:var(--text)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="wordmark">Java Engineering OS</div>
+    <div class="sub">Senior Engineer Knowledge Base</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">System</div>
+    <a class="nav-item active" onclick="show('dashboard',this)"><span class="dot"></span>Dashboard</a>
+    <a class="nav-item" onclick="show('routine',this)"><span class="dot"></span>Daily Routine</a>
+    <a class="nav-item" onclick="show('tracker',this)"><span class="dot"></span>Confidence Tracker</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Java Core</div>
+    <a class="nav-item" onclick="show('java-collections',this)"><span class="dot"></span>Collections & Internals</a>
+    <a class="nav-item" onclick="show('java-streams',this)"><span class="dot"></span>Streams & Functional</a>
+    <a class="nav-item" onclick="show('java-oop',this)"><span class="dot"></span>OOP & SOLID</a>
+    <a class="nav-item" onclick="show('java-modern',this)"><span class="dot"></span>Modern Java 17</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Concurrency</div>
+    <a class="nav-item" onclick="show('threads-core',this)"><span class="dot"></span>Threads & Lifecycle</a>
+    <a class="nav-item" onclick="show('threads-sync',this)"><span class="dot"></span>Synchronization</a>
+    <a class="nav-item" onclick="show('threads-async',this)"><span class="dot"></span>CompletableFuture</a>
+    <a class="nav-item" onclick="show('threads-prod',this)"><span class="dot"></span>Thread Pools & Prod</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">JVM & Memory</div>
+    <a class="nav-item" onclick="show('jvm-internals',this)"><span class="dot"></span>JVM Architecture</a>
+    <a class="nav-item" onclick="show('jvm-gc',this)"><span class="dot"></span>GC & Tuning</a>
+    <a class="nav-item" onclick="show('jvm-debug',this)"><span class="dot"></span>Heap & Thread Dumps</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Spring Boot</div>
+    <a class="nav-item" onclick="show('spring-core',this)"><span class="dot"></span>DI & Bean Lifecycle</a>
+    <a class="nav-item" onclick="show('spring-tx',this)"><span class="dot"></span>@Transactional Deep Dive</a>
+    <a class="nav-item" onclick="show('spring-data',this)"><span class="dot"></span>JDBC & JPA Pitfalls</a>
+    <a class="nav-item" onclick="show('spring-async',this)"><span class="dot"></span>Async & Caching</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Database</div>
+    <a class="nav-item" onclick="show('db-acid',this)"><span class="dot"></span>ACID & Transactions</a>
+    <a class="nav-item" onclick="show('db-indexing',this)"><span class="dot"></span>Indexing & Optimization</a>
+    <a class="nav-item" onclick="show('db-locking',this)"><span class="dot"></span>Locking & Isolation</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Kafka & Distributed</div>
+    <a class="nav-item" onclick="show('kafka-core',this)"><span class="dot"></span>Kafka Internals</a>
+    <a class="nav-item" onclick="show('kafka-patterns',this)"><span class="dot"></span>Patterns & Reliability</a>
+    <a class="nav-item" onclick="show('distributed',this)"><span class="dot"></span>CAP, Saga, Resiliency</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">System Design</div>
+    <a class="nav-item" onclick="show('sysdesign-patterns',this)"><span class="dot"></span>Core Patterns</a>
+    <a class="nav-item" onclick="show('sysdesign-examples',this)"><span class="dot"></span>Design Examples</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">DSA</div>
+    <a class="nav-item" onclick="show('dsa-patterns',this)"><span class="dot"></span>High-ROI Patterns</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">AI Engineering</div>
+    <a class="nav-item" onclick="show('ai-core',this)"><span class="dot"></span>LLM & RAG</a>
+    <a class="nav-item" onclick="show('ai-spring',this)"><span class="dot"></span>Spring AI & Patterns</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-label">Interview</div>
+    <a class="nav-item" onclick="show('interview-bank',this)"><span class="dot"></span>Full Question Bank</a>
+  </div>
+</nav>
+<main class="main">
+<!-- DASHBOARD PAGE -->
+<div id="dashboard" class="page active">
+<div class="page-header">
+  <div class="page-tag">System</div>
+  <h1>Java Engineering OS</h1>
+  <p class="subtitle">Your daily operating system for becoming a stronger senior Java engineer.</p>
+</div>
+<div class="dash-grid">
+  <div class="dash-metric"><div class="dash-metric-label">Topics</div><div class="dash-metric-value">22</div><div class="dash-metric-sub">Deep-dive modules</div></div>
+  <div class="dash-metric"><div class="dash-metric-label">Interview Q&As</div><div class="dash-metric-value">80+</div><div class="dash-metric-sub">With model answers</div></div>
+  <div class="dash-metric"><div class="dash-metric-label">Study Mode</div><div class="dash-metric-value" style="font-size:18px">Daily</div><div class="dash-metric-sub">Morning + Night routine</div></div>
+</div>
+<h2>Today's Focus</h2>
+<div class="check-group" id="today-tasks">
+  <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked',this.checked)"> Review one concurrency concept (10 min)</label>
+  <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked',this.checked)"> Read one @Transactional scenario</label>
+  <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked',this.checked)"> Answer 3 interview questions out loud</label>
+  <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked',this.checked)"> One Kafka pattern revision</label>
+  <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('checked',this.checked)"> Mark confidence levels in tracker</label>
+</div>
+<div class="two-col">
+  <div class="card"><div class="card-title">⚠ Weak Areas to Revisit</div><p style="font-size:13px;margin-bottom:0">CompletableFuture chaining, @Transactional self-invocation, GC tuning flags, Kafka exactly-once, Saga vs 2PC tradeoffs.</p></div>
+  <div class="card"><div class="card-title">✓ Interview Readiness</div>
+    <div style="margin-top:8px;font-size:13px;color:var(--text3)">Java Core <span style="float:right;color:var(--accent)">Strong</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:80%"></div></div>
+    <div style="margin-top:8px;font-size:13px;color:var(--text3)">Concurrency <span style="float:right;color:var(--amber)">Building</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:55%;background:var(--amber)"></div></div>
+    <div style="margin-top:8px;font-size:13px;color:var(--text3)">JVM / GC <span style="float:right;color:var(--red)">Needs work</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:35%;background:var(--red)"></div></div>
+    <div style="margin-top:8px;font-size:13px;color:var(--text3)">Kafka / Distributed <span style="float:right;color:var(--amber)">Building</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:60%;background:var(--amber)"></div></div>
+    <div style="margin-top:8px;font-size:13px;color:var(--text3)">System Design <span style="float:right;color:var(--amber)">Building</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:65%;background:var(--amber)"></div></div>
+  </div>
+</div>
+<h2>6-Week Learning Roadmap</h2>
+<table>
+<thead><tr><th>Week</th><th>Focus</th><th>Topics</th><th>Interview Prep</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-green">Week 1</span></td><td>Java Core + Concurrency</td><td>Collections, Streams, Threads, Synchronization</td><td>Java 8 classic questions, race conditions</td></tr>
+<tr><td><span class="tag tag-green">Week 2</span></td><td>JVM + Spring Boot</td><td>JVM internals, GC, DI, @Transactional</td><td>OutOfMemory, bean lifecycle, transaction bugs</td></tr>
+<tr><td><span class="tag tag-amber">Week 3</span></td><td>Database + Kafka</td><td>ACID, indexing, Kafka internals, consumer groups</td><td>N+1, explain plan, ordering guarantees</td></tr>
+<tr><td><span class="tag tag-amber">Week 4</span></td><td>Distributed Systems</td><td>CAP, Saga, Circuit Breaker, Outbox Pattern</td><td>Distributed transaction, idempotency, DLQ</td></tr>
+<tr><td><span class="tag tag-blue">Week 5</span></td><td>System Design + DSA</td><td>Payment, Notification, URL Shortener systems</td><td>Design questions, DSA patterns</td></tr>
+<tr><td><span class="tag tag-blue">Week 6</span></td><td>AI + Full Mock</td><td>RAG, Spring AI, full question bank sweep</td><td>Full interview simulation</td></tr>
+</tbody>
+</table>
+</div>
+<!-- DAILY ROUTINE PAGE -->
+<div id="routine" class="page">
+<div class="page-header"><div class="page-tag">System</div><h1>Daily Study Routine</h1><p class="subtitle">Structured morning + night practice. Consistency beats intensity.</p></div>
+<div class="routine-block">
+  <div class="routine-time">☀ Morning — 20–25 min</div>
+  <div class="routine-title">Start sharp. Anchor your day.</div>
+  <ul class="routine-steps">
+    <li><span class="step-num">01</span><span><strong>2-min revision sweep (5 min):</strong> Open yesterday's topic. Read the 2-Minute Revision Summary only. Don't re-read everything. Just refresh the anchor.</span></li>
+    <li><span class="step-num">02</span><span><strong>One interview question cold (5 min):</strong> Pick a random question. Answer it out loud or write it out. Don't look at the answer yet. This forces recall, not recognition.</span></li>
+    <li><span class="step-num">03</span><span><strong>Check your answer (3 min):</strong> Read the model answer. Compare. Identify gaps. Don't judge — diagnose.</span></li>
+    <li><span class="step-num">04</span><span><strong>Update confidence tracker (2 min):</strong> Be honest. Mark what you can explain vs what you'd struggle with in a real interview.</span></li>
+    <li><span class="step-num">05</span><span><strong>Set today's night topic (1 min):</strong> Pick the next topic from your roadmap. Prime your brain. That's it.</span></li>
+  </ul>
+</div>
+<div class="routine-block">
+  <div class="routine-time">🌙 Night — 45–90 min</div>
+  <div class="routine-title">Go deep. Build real understanding.</div>
+  <ul class="routine-steps">
+    <li><span class="step-num">01</span><span><strong>Read the Concept section (10 min):</strong> Read slowly. Don't skim. If something doesn't click, re-read. The goal is understanding, not completion.</span></li>
+    <li><span class="step-num">02</span><span><strong>Study the production scenario (10 min):</strong> This is the most important part. Ask yourself: "Have I seen this? Could this happen in my codebase?" Visualize it as a real incident.</span></li>
+    <li><span class="step-num">03</span><span><strong>Work through the code example (10 min):</strong> Don't just read the code — trace through it. What happens line by line? What would break? What would you change?</span></li>
+    <li><span class="step-num">04</span><span><strong>Answer all interview questions (15 min):</strong> Write or say each answer before opening the accordion. Be explicit. A vague answer in practice = a failed answer in interview.</span></li>
+    <li><span class="step-num">05</span><span><strong>Do the practice task (10 min):</strong> At minimum, think through the solution. Sketch code on paper or in your IDE. Don't skip this — it's how it moves to long-term memory.</span></li>
+    <li><span class="step-num">06</span><span><strong>Read 2-Minute Revision Summary (2 min):</strong> This becomes your morning anchor. Read it twice. It should feel like a complete distillation.</span></li>
+  </ul>
+</div>
+<h2>Weekly Cadence</h2>
+<table>
+<thead><tr><th>Day</th><th>Focus</th><th>Mode</th></tr></thead>
+<tbody>
+<tr><td>Monday</td><td>New concept deep dive</td><td>Night routine full 90 min</td></tr>
+<tr><td>Tuesday</td><td>New concept or related concept</td><td>Night routine 60 min</td></tr>
+<tr><td>Wednesday</td><td>Interview Q&A practice</td><td>Pull 5–10 questions. Answer all cold.</td></tr>
+<tr><td>Thursday</td><td>New concept</td><td>Night routine 60–90 min</td></tr>
+<tr><td>Friday</td><td>System design or distributed topic</td><td>Think through end-to-end, sketch architecture</td></tr>
+<tr><td>Saturday</td><td>Full mock interview</td><td>Pick 10 random questions. Time-box 2 min each. Grade yourself.</td></tr>
+<tr><td>Sunday</td><td>Weekly revision sweep</td><td>Read every 2-Minute Summary from the week. Update confidence tracker.</td></tr>
+</tbody>
+</table>
+<div class="callout"><p><strong>The rule:</strong> Never skip two days in a row. Missing one day is human. Missing two days is a habit forming. The morning routine alone (25 min) is enough to keep momentum on busy days.</p></div>
+</div>
+<!-- CONFIDENCE TRACKER PAGE -->
+<div id="tracker" class="page">
+<div class="page-header"><div class="page-tag">System</div><h1>Confidence Tracker</h1><p class="subtitle">Honest self-assessment. Update weekly. Red = prioritize. Green = maintain.</p></div>
+<p>Click each label to toggle. Use this every Sunday to identify what to focus on next week.</p>
+
+<h2>Java Core</h2>
+<div id="conf-java-core"></div>
+<h2>Concurrency</h2>
+<div id="conf-concurrency"></div>
+<h2>Spring Boot</h2>
+<div id="conf-spring"></div>
+<h2>JVM & Memory</h2>
+<div id="conf-jvm"></div>
+<h2>Database</h2>
+<div id="conf-db"></div>
+<h2>Kafka & Distributed</h2>
+<div id="conf-kafka"></div>
+</div>
+<div id="java-collections" class="page">
+<div class="page-header"><div class="page-tag">Java Core</div><h1>Collections & Internals</h1><p class="subtitle">HashMap internals, concurrent collections, and the gotchas that fail senior interviews.</p></div>
+
+<div class="concept-section">
+<h2>HashMap Internals</h2>
+<p>HashMap is an array of buckets where each bucket is a linked list (Java 7) or balanced red-black tree (Java 8+). The key is hashed to an index, stored as a <code>Node&lt;K,V&gt;</code> entry.</p>
+<h3>Critical Numbers</h3>
+<table><thead><tr><th>Parameter</th><th>Default</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Initial capacity</td><td>16</td><td>Power of 2 enables fast modulo via bitwise AND</td></tr>
+<tr><td>Load factor</td><td>0.75</td><td>Rehash when 75% full — balances memory vs collision</td></tr>
+<tr><td>Treeify threshold</td><td>8</td><td>Linked list → red-black tree at 8 nodes in a bucket</td></tr>
+<tr><td>Untreeify threshold</td><td>6</td><td>Tree → list when bucket shrinks to 6 (prevents thrashing)</td></tr>
+<tr><td>Min treeify capacity</td><td>64</td><td>Won't treeify unless total capacity ≥ 64</td></tr>
+</tbody></table>
+
+<h3>Put Operation Flow</h3>
+<pre>key.hashCode() → spread hash (XOR upper bits) → index = hash & (capacity-1)
+→ bucket empty? insert Node
+→ bucket has entries? check equals() for each node
+  → match found? update value
+  → no match? append to list / insert in tree
+→ size > capacity * loadFactor? resize (double capacity, rehash all)</pre>
+
+<div class="callout-danger callout"><p><strong>The equals/hashCode contract:</strong> If two objects are equal (<code>equals()</code> returns true), they MUST have the same hashCode. Break this, and HashMap silently misbehaves — you get duplicate keys, lost entries, or memory leaks.</p></div>
+
+<pre><span class="comment">// Broken: equal objects with different hashCodes</span>
+<span class="kw">class</span> <span class="type">BadKey</span> {
+    String id;
+    <span class="kw">public boolean</span> <span class="method">equals</span>(Object o) { <span class="kw">return</span> id.<span class="method">equals</span>(((BadKey)o).id); }
+    <span class="comment">// Missing hashCode() — uses Object.hashCode() (identity-based)</span>
+    <span class="comment">// Two BadKey("ABC") instances won't find the same bucket</span>
+}
+Map&lt;BadKey, String&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+map.<span class="method">put</span>(<span class="kw">new</span> <span class="type">BadKey</span>(<span class="str">"A"</span>), <span class="str">"val"</span>);
+map.<span class="method">get</span>(<span class="kw">new</span> <span class="type">BadKey</span>(<span class="str">"A"</span>)); <span class="comment">// Returns null!</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>ConcurrentHashMap</h2>
+<p>Java 7 used segment-based locking (16 independent locks). Java 8 moved to CAS (Compare-And-Swap) + synchronized only on individual bucket heads. Read operations are lock-free in both versions.</p>
+<div class="callout-danger callout"><p><strong>Production trap:</strong> <code>map.get(key) == null ? put(key, value) : existing</code> is not atomic. A race condition can insert duplicates or lose work. Use <code>putIfAbsent()</code> or <code>computeIfAbsent()</code> instead.</p></div>
+<pre><span class="comment">// Wrong — check-then-act race</span>
+<span class="kw">if</span> (!cache.<span class="method">containsKey</span>(userId)) {
+    cache.<span class="method">put</span>(userId, <span class="method">loadUser</span>(userId)); <span class="comment">// Race: two threads can both pass this</span>
+}
+
+<span class="comment">// Correct</span>
+cache.<span class="method">computeIfAbsent</span>(userId, id -> <span class="method">loadUser</span>(id));</pre>
+</div>
+
+<div class="concept-section">
+<h2>Collections Cheat Sheet</h2>
+<table><thead><tr><th>Collection</th><th>Backed By</th><th>Thread-Safe?</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td>ArrayList</td><td>Array</td><td>No</td><td>Random access, end-only inserts</td></tr>
+<tr><td>LinkedList</td><td>Doubly linked list</td><td>No</td><td>Frequent head/tail inserts — rarely justified</td></tr>
+<tr><td>HashMap</td><td>Array + linked list/tree</td><td>No</td><td>Fast key lookup, no ordering</td></tr>
+<tr><td>LinkedHashMap</td><td>HashMap + doubly linked list</td><td>No</td><td>Insertion-order or access-order iteration (LRU cache)</td></tr>
+<tr><td>TreeMap</td><td>Red-black tree</td><td>No</td><td>Sorted key iteration, range queries</td></tr>
+<tr><td>ConcurrentHashMap</td><td>Segmented hash table</td><td>Yes</td><td>Concurrent read-heavy cache, counters</td></tr>
+<tr><td>CopyOnWriteArrayList</td><td>Array (copy-on-write)</td><td>Yes</td><td>Read-heavy, rare write: event listener lists</td></tr>
+<tr><td>ArrayDeque</td><td>Array</td><td>No</td><td>Stack or queue — faster than Stack/LinkedList</td></tr>
+<tr><td>PriorityQueue</td><td>Binary heap</td><td>No</td><td>Always poll minimum/maximum element</td></tr>
+</tbody></table>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-collections"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> HashMap = array of buckets, hash → index, linked list until 8 nodes → tree. Load factor 0.75 → resize at 75% full. ConcurrentHashMap = CAS + per-bucket lock (Java 8), lock-free reads. Always override hashCode with equals. Use computeIfAbsent for atomic put-if-absent.
+</div>
+</div>
+<div id="java-streams" class="page">
+<div class="page-header"><div class="page-tag">Java Core</div><h1>Streams & Functional Programming</h1><p class="subtitle">Lazy pipelines, flatMap vs map, Optional discipline, and interview traps.</p></div>
+
+<div class="concept-section">
+<h2>How Streams Actually Work</h2>
+<p>A stream is a lazy pipeline. Intermediate operations (<code>filter</code>, <code>map</code>, <code>sorted</code>) are not executed until a terminal operation triggers the pipeline. This means <strong>no intermediate collections are created</strong> — elements flow through the pipeline one at a time.</p>
+<pre><span class="comment">// Nothing executes here</span>
+Stream&lt;String&gt; s = list.<span class="method">stream</span>().<span class="method">filter</span>(x -> x.<span class="method">startsWith</span>(<span class="str">"A"</span>)).<span class="method">map</span>(String::toUpperCase);
+<span class="comment">// Pipeline runs when terminal operation is called</span>
+List&lt;String&gt; result = s.<span class="method">toList</span>(); <span class="comment">// Java 16+</span></pre>
+<table><thead><tr><th>Type</th><th>Examples</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td>Intermediate (lazy)</td><td>filter, map, flatMap, sorted, distinct, peek, limit, skip</td><td>Stream — pipeline not triggered</td></tr>
+<tr><td>Terminal (eager)</td><td>collect, toList, forEach, reduce, count, findFirst, anyMatch</td><td>Value or void — triggers pipeline</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>flatMap vs map</h2>
+<p><code>map</code> transforms each element 1:1. <code>flatMap</code> transforms each element into a stream and flattens — use when each element produces zero or more results.</p>
+<pre><span class="comment">// Production scenario: group invoices by customer, get all line items</span>
+List&lt;Invoice&gt; invoices = <span class="method">getInvoices</span>();
+
+<span class="comment">// map: gives Stream&lt;List&lt;LineItem&gt;&gt; — nested, not useful</span>
+Stream&lt;List&lt;LineItem&gt;&gt; nested = invoices.<span class="method">stream</span>().<span class="method">map</span>(Invoice::getLineItems);
+
+<span class="comment">// flatMap: gives Stream&lt;LineItem&gt; — flat, iterable</span>
+List&lt;LineItem&gt; allItems = invoices.<span class="method">stream</span>()
+    .<span class="method">flatMap</span>(inv -> inv.<span class="method">getLineItems</span>().<span class="method">stream</span>())
+    .<span class="method">collect</span>(<span class="type">Collectors</span>.<span class="method">toList</span>());</pre>
+</div>
+
+<div class="concept-section">
+<h2>Optional — Use It Right</h2>
+<p>Optional is a return type signal — it tells callers "this might be absent." It's not a null replacement for every field. Used correctly, it eliminates NullPointerException from method return paths.</p>
+<table><thead><tr><th>✓ Correct Use</th><th>✗ Anti-Pattern</th></tr></thead>
+<tbody>
+<tr><td>Method return type: <code>Optional&lt;User&gt; findById(id)</code></td><td>Field type: <code>Optional&lt;String&gt; name</code></td></tr>
+<tr><td>Use orElseThrow() for mandatory values</td><td>Method parameter: <code>void process(Optional&lt;User&gt; user)</code></td></tr>
+<tr><td>Use orElse() for defaults</td><td>Calling get() without isPresent() check</td></tr>
+<tr><td>Chain with map/flatMap/filter</td><td>Using Optional.of() on a value that could be null</td></tr>
+</tbody></table>
+<pre><span class="comment">// Clean Optional chain</span>
+<span class="kw">return</span> userRepo.<span class="method">findById</span>(id)
+    .<span class="method">filter</span>(User::isActive)
+    .<span class="method">map</span>(User::getEmail)
+    .<span class="method">orElseThrow</span>(() -> <span class="kw">new</span> <span class="type">UserNotFoundException</span>(id));</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-streams"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Streams are lazy — pipeline executes on terminal op. map = 1:1 transform. flatMap = 1:N then flatten. Optional = return type only, never field/param. Use orElseThrow for mandatory, orElse for default. Java 16+ toList() replaces Collectors.toList().
+</div>
+</div>
+<div id="java-oop" class="page">
+<div class="page-header"><div class="page-tag">Java Core</div><h1>OOP & SOLID</h1><p class="subtitle">Not textbook definitions — production reality and interview framing.</p></div>
+
+<div class="concept-section">
+<h2>SOLID in Production Reality</h2>
+<table><thead><tr><th>Principle</th><th>One-Line Meaning</th><th>Production Reality</th></tr></thead>
+<tbody>
+<tr><td><strong>S</strong> — Single Responsibility</td><td>One reason to change</td><td>OrderService that handles pricing, tax, inventory, notifications → split it. Each concern changes at different rates.</td></tr>
+<tr><td><strong>O</strong> — Open/Closed</td><td>Open for extension, closed for modification</td><td>Adding a new payment provider shouldn't touch existing PaymentProcessor. Use strategy pattern + Spring beans.</td></tr>
+<tr><td><strong>L</strong> — Liskov Substitution</td><td>Subtypes must be substitutable</td><td>If Square extends Rectangle and overrides setWidth to also set height, callers expecting Rectangle behavior break. Don't violate contracts.</td></tr>
+<tr><td><strong>I</strong> — Interface Segregation</td><td>Don't force clients to implement unused methods</td><td>Fat UserService interface forcing read-only clients to implement write methods. Split into UserReadService + UserWriteService.</td></tr>
+<tr><td><strong>D</strong> — Dependency Inversion</td><td>Depend on abstractions, not concretions</td><td>Service depending on JdbcUserRepository directly = untestable, tightly coupled. Depend on UserRepository interface instead.</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Composition over Inheritance</h2>
+<p>Deep inheritance hierarchies create brittle code. If you change a base class, you risk breaking all subclasses. Composition lets you change behavior by swapping components.</p>
+<pre><span class="comment">// Inheritance trap: BaseEmailService → HTMLEmailService → TrackingEmailService</span>
+<span class="comment">// Change Base → potentially breaks both subclasses</span>
+
+<span class="comment">// Composition: inject behavior</span>
+<span class="kw">class</span> <span class="type">EmailService</span> {
+    <span class="kw">private final</span> <span class="type">EmailRenderer</span> renderer;   <span class="comment">// swap HTML vs plain</span>
+    <span class="kw">private final</span> <span class="type">EmailTracker</span> tracker;     <span class="comment">// swap tracking implementations</span>
+    <span class="kw">private final</span> <span class="type">EmailSender</span> sender;       <span class="comment">// swap SMTP vs SES vs SendGrid</span>
+}</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-oop"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> SOLID: Single responsibility (one reason to change), Open/closed (extend, don't modify), Liskov (subtypes substitutable), Interface segregation (no fat interfaces), Dependency inversion (depend on abstractions). Prefer composition over inheritance — inject behavior instead of inheriting it.
+</div>
+</div>
+<div id="java-modern" class="page">
+<div class="page-header"><div class="page-tag">Java Core</div><h1>Modern Java 17</h1><p class="subtitle">Records, sealed classes, text blocks, switch expressions — and when to use them.</p></div>
+
+<div class="concept-section">
+<h2>Records</h2>
+<p>Records are immutable data carriers. They auto-generate constructor, getters, equals, hashCode, and toString. Perfect for DTOs, value objects, and response models.</p>
+<pre><span class="comment">// Java 17</span>
+<span class="kw">record</span> <span class="type">OrderSummary</span>(String orderId, BigDecimal total, <span class="type">OrderStatus</span> status) {}
+
+<span class="comment">// Equivalent to ~40 lines of boilerplate POJO</span>
+<span class="comment">// Jackson works with records via constructor binding</span>
+<span class="comment">// @JsonProperty on components if needed</span>
+
+<span class="comment">// Custom compact constructor for validation</span>
+<span class="kw">record</span> <span class="type">Money</span>(BigDecimal amount, String currency) {
+    <span class="type">Money</span> {
+        <span class="kw">if</span> (amount.<span class="method">compareTo</span>(<span class="type">BigDecimal</span>.ZERO) < 0) <span class="kw">throw new</span> <span class="type">IllegalArgumentException</span>(<span class="str">"negative"</span>);
+    }
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>Sealed Classes</h2>
+<p>Sealed classes restrict which classes can extend them. Combined with pattern matching in switch, they enable exhaustive handling of type hierarchies — the compiler tells you if you missed a case.</p>
+<pre><span class="kw">sealed interface</span> <span class="type">PaymentResult</span> <span class="kw">permits</span> <span class="type">Success</span>, <span class="type">Declined</span>, <span class="type">Error</span> {}
+<span class="kw">record</span> <span class="type">Success</span>(String txnId) <span class="kw">implements</span> <span class="type">PaymentResult</span> {}
+<span class="kw">record</span> <span class="type">Declined</span>(String reason) <span class="kw">implements</span> <span class="type">PaymentResult</span> {}
+<span class="kw">record</span> <span class="type">Error</span>(<span class="type">Exception</span> cause) <span class="kw">implements</span> <span class="type">PaymentResult</span> {}
+
+<span class="comment">// Exhaustive switch — compiler error if you miss a case</span>
+String msg = <span class="kw">switch</span> (result) {
+    <span class="kw">case</span> <span class="type">Success</span> s -> <span class="str">"Paid: "</span> + s.<span class="method">txnId</span>();
+    <span class="kw">case</span> <span class="type">Declined</span> d -> <span class="str">"Declined: "</span> + d.<span class="method">reason</span>();
+    <span class="kw">case</span> <span class="type">Error</span> e -> <span class="str">"Error: "</span> + e.<span class="method">cause</span>().<span class="method">getMessage</span>();
+};</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-modern"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Records = immutable data carriers, auto-generate boilerplate, great for DTOs. Sealed classes = restrict subtype hierarchy, enable exhaustive switch. Text blocks = multiline strings with triple-quotes. Switch expressions return values. Pattern matching instanceof: no explicit cast needed.
+</div>
+</div>
+<div id="threads-core" class="page">
+<div class="page-header"><div class="page-tag">Concurrency</div><h1>Threads & Lifecycle</h1><p class="subtitle">Race conditions, visibility, atomicity — three distinct problems with different fixes.</p></div>
+
+<div class="concept-section">
+<h2>Thread Lifecycle</h2>
+<table><thead><tr><th>State</th><th>Meaning</th><th>When</th></tr></thead>
+<tbody>
+<tr><td>NEW</td><td>Thread created, not started</td><td>After new Thread() before start()</td></tr>
+<tr><td>RUNNABLE</td><td>Running or ready to run</td><td>After start(), includes OS scheduling wait</td></tr>
+<tr><td>BLOCKED</td><td>Waiting for monitor lock</td><td>Trying to enter synchronized block held by another thread</td></tr>
+<tr><td>WAITING</td><td>Waiting indefinitely</td><td>Object.wait(), Thread.join(), LockSupport.park()</td></tr>
+<tr><td>TIMED_WAITING</td><td>Waiting with timeout</td><td>Thread.sleep(), wait(timeout), join(timeout)</td></tr>
+<tr><td>TERMINATED</td><td>Finished execution</td><td>run() returned or threw uncaught exception</td></tr>
+</tbody></table>
+<div class="callout-info callout"><p><strong>Thread dump key:</strong> BLOCKED = lock contention (show who holds the lock). WAITING = correct wait pattern. TIMED_WAITING = sleeping or waiting with timeout. Multiple threads BLOCKED on the same lock = potential deadlock or heavy contention.</p></div>
+</div>
+
+<div class="concept-section">
+<h2>Race Condition vs Visibility vs Atomicity</h2>
+<p>These are three different problems. Confusing them leads to wrong fixes.</p>
+<table><thead><tr><th>Problem</th><th>What It Is</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><strong>Race condition</strong></td><td>Two threads interleave operations on shared state, corrupting it</td><td>Synchronization, atomic classes, lock</td></tr>
+<tr><td><strong>Visibility</strong></td><td>Thread A's write is not seen by Thread B due to CPU cache</td><td>volatile, synchronized, memory barriers</td></tr>
+<tr><td><strong>Atomicity</strong></td><td>A multi-step operation appears non-atomic to other threads</td><td>synchronized, AtomicInteger, lock + multiple ops</td></tr>
+</tbody></table>
+<pre><span class="kw">volatile int</span> count = 0;
+count++; <span class="comment">// STILL NOT SAFE! ++ is read-modify-write (3 ops), not atomic</span>
+<span class="comment">// volatile fixes visibility but not atomicity</span>
+<span class="comment">// Use AtomicInteger for atomic increment</span>
+<span class="type">AtomicInteger</span> count = <span class="kw">new</span> <span class="type">AtomicInteger</span>(0);
+count.<span class="method">incrementAndGet</span>(); <span class="comment">// Atomic CAS, no lock needed</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>Deadlock — Production Scenario</h2>
+<pre><span class="comment">// Classic deadlock: two threads, two locks, opposite order</span>
+Thread A: lock(accountA) → lock(accountB)
+Thread B: lock(accountB) → lock(accountA)
+<span class="comment">// Both wait forever</span>
+
+<span class="comment">// Fix 1: Always acquire locks in same order</span>
+<span class="kw">void</span> <span class="method">transfer</span>(<span class="type">Account</span> from, <span class="type">Account</span> to, <span class="kw">long</span> amount) {
+    <span class="type">Account</span> first  = from.id < to.id ? from : to;
+    <span class="type">Account</span> second = from.id < to.id ? to : from;
+    <span class="kw">synchronized</span>(first) { <span class="kw">synchronized</span>(second) { <span class="comment">/* transfer */</span> } }
+}
+
+<span class="comment">// Fix 2: tryLock with timeout</span>
+<span class="kw">if</span> (lockA.<span class="method">tryLock</span>(100, <span class="type">TimeUnit</span>.MILLISECONDS)) {
+    <span class="kw">try</span> {
+        <span class="kw">if</span> (lockB.<span class="method">tryLock</span>(100, <span class="type">TimeUnit</span>.MILLISECONDS)) {
+            <span class="kw">try</span> { <span class="comment">/* transfer */</span> } <span class="kw">finally</span> { lockB.<span class="method">unlock</span>(); }
+        }
+    } <span class="kw">finally</span> { lockA.<span class="method">unlock</span>(); }
+}</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-threads"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Thread states: NEW→RUNNABLE→BLOCKED/WAITING/TIMED_WAITING→TERMINATED. Three problems: race condition (interleaved ops), visibility (stale CPU cache), atomicity (multi-step looks like one). volatile fixes visibility, not atomicity. AtomicInteger for CAS-based atomic ops. Deadlock = lock ordering problem → always acquire locks in same order, or use tryLock.
+</div>
+</div>
+<div id="threads-sync" class="page">
+<div class="page-header"><div class="page-tag">Concurrency</div><h1>Synchronization</h1><p class="subtitle">synchronized vs ReentrantLock, ReadWriteLock, and production lock patterns.</p></div>
+
+<div class="concept-section">
+<h2>synchronized Deep Dive</h2>
+<p>synchronized uses an intrinsic lock (monitor) on an object. It is reentrant — a thread that holds a lock can re-acquire it. Method-level lock is on <code>this</code>; static method lock is on the Class object.</p>
+<pre><span class="comment">// Method-level: locks 'this'</span>
+<span class="kw">public synchronized void</span> <span class="method">increment</span>() { count++; }
+
+<span class="comment">// Block-level: lock scope is smaller, reduces contention</span>
+<span class="kw">public void</span> <span class="method">process</span>() {
+    prepareLongWork();          <span class="comment">// no lock needed here</span>
+    <span class="kw">synchronized</span>(<span class="kw">this</span>) { count++; }  <span class="comment">// lock only the critical section</span>
+    doMoreWork();               <span class="comment">// no lock needed here</span>
+}
+
+<span class="comment">// Use private dedicated lock object for better encapsulation</span>
+<span class="kw">private final</span> Object lock = <span class="kw">new</span> Object();
+<span class="kw">synchronized</span>(lock) { <span class="comment">/* critical section */</span> }</pre>
+</div>
+
+<div class="concept-section">
+<h2>ReentrantLock vs synchronized</h2>
+<table><thead><tr><th>Feature</th><th>synchronized</th><th>ReentrantLock</th></tr></thead>
+<tbody>
+<tr><td>Acquire with timeout</td><td>No</td><td>Yes — tryLock(timeout)</td></tr>
+<tr><td>Interruptible lock wait</td><td>No</td><td>Yes — lockInterruptibly()</td></tr>
+<tr><td>Multiple condition vars</td><td>One per lock (wait/notify)</td><td>Multiple — newCondition()</td></tr>
+<tr><td>Fairness policy</td><td>No</td><td>Yes — new ReentrantLock(true)</td></tr>
+<tr><td>Manual unlock required</td><td>No (automatic)</td><td>Yes — MUST unlock in finally</td></tr>
+<tr><td>Performance (modern JVM)</td><td>Equal after JIT optimization</td><td>Equal</td></tr>
+</tbody></table>
+<div class="callout-danger callout"><p><strong>Critical rule:</strong> Always unlock ReentrantLock in a finally block. If an exception is thrown and you don't unlock, the lock is held forever — every waiting thread blocks indefinitely.</p></div>
+<pre><span class="type">ReentrantLock</span> lock = <span class="kw">new</span> <span class="type">ReentrantLock</span>();
+lock.<span class="method">lock</span>();
+<span class="kw">try</span> {
+    <span class="comment">// critical section</span>
+} <span class="kw">finally</span> {
+    lock.<span class="method">unlock</span>(); <span class="comment">// MUST be in finally</span>
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>ReadWriteLock for Read-Heavy Systems</h2>
+<p>Multiple readers can hold the read lock simultaneously. Only one writer can hold the write lock, and it blocks all readers. Use when reads vastly outnumber writes — config loading, pricing cache, feature flags.</p>
+<pre><span class="type">ReadWriteLock</span> rwLock = <span class="kw">new</span> <span class="type">ReentrantReadWriteLock</span>();
+
+<span class="comment">// Config reload system</span>
+<span class="kw">public</span> String <span class="method">getConfig</span>(String key) {
+    rwLock.<span class="method">readLock</span>().<span class="method">lock</span>();
+    <span class="kw">try</span> { <span class="kw">return</span> configMap.<span class="method">get</span>(key); }
+    <span class="kw">finally</span> { rwLock.<span class="method">readLock</span>().<span class="method">unlock</span>(); }
+}
+
+<span class="kw">public void</span> <span class="method">reloadConfig</span>(<span class="type">Map</span>&lt;String,String&gt; newConfig) {
+    rwLock.<span class="method">writeLock</span>().<span class="method">lock</span>();
+    <span class="kw">try</span> { configMap = <span class="kw">new</span> <span class="type">HashMap</span>&lt;&gt;(newConfig); }
+    <span class="kw">finally</span> { rwLock.<span class="method">writeLock</span>().<span class="method">unlock</span>(); }
+}</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-sync"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> synchronized = intrinsic lock, reentrant, automatic release. ReentrantLock = tryLock, interruptible, fairness, multiple conditions — but ALWAYS unlock in finally. ReadWriteLock = concurrent reads, exclusive write — use for read-heavy shared state (config, caches).
+</div>
+</div>
+<div id="threads-async" class="page">
+<div class="page-header"><div class="page-tag">Concurrency</div><h1>CompletableFuture</h1><p class="subtitle">Non-blocking async pipelines, chaining patterns, and production pitfalls.</p></div>
+
+<div class="concept-section">
+<h2>Why CompletableFuture?</h2>
+<p>The old <code>Future</code> was broken for composition: <code>get()</code> blocks the calling thread, you can't chain operations, and you can't combine results from multiple futures. CompletableFuture fixes all of this.</p>
+<table><thead><tr><th>Feature</th><th>Future</th><th>CompletableFuture</th></tr></thead>
+<tbody>
+<tr><td>Block caller</td><td>Yes — get() always blocks</td><td>No — chain with thenApply/thenCompose</td></tr>
+<tr><td>Chain operations</td><td>No</td><td>Yes — full pipeline</td></tr>
+<tr><td>Combine multiple futures</td><td>No</td><td>Yes — allOf, anyOf</td></tr>
+<tr><td>Exception handling</td><td>ExecutionException wrapping</td><td>exceptionally(), handle()</td></tr>
+<tr><td>Complete manually</td><td>No</td><td>Yes — complete(), completeExceptionally()</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>thenApply vs thenCompose</h2>
+<p><code>thenApply</code> is map — synchronous transform of the result. <code>thenCompose</code> is flatMap — when the next step is itself async (returns a CompletableFuture).</p>
+<pre><span class="comment">// thenApply: sync transform (like Stream.map)</span>
+<span class="type">CompletableFuture</span>&lt;String&gt; emailFuture = 
+    <span class="method">fetchUser</span>(userId)                    <span class="comment">// CF&lt;User&gt;</span>
+    .<span class="method">thenApply</span>(User::getEmail);          <span class="comment">// User→String, sync</span>
+
+<span class="comment">// thenCompose: async next step (like Stream.flatMap)</span>
+<span class="type">CompletableFuture</span>&lt;Order&gt; orderFuture =
+    <span class="method">fetchUser</span>(userId)                    <span class="comment">// CF&lt;User&gt;</span>
+    .<span class="method">thenCompose</span>(user -> <span class="method">fetchOrders</span>(user)); <span class="comment">// User→CF&lt;Order&gt;</span>
+<span class="comment">// thenApply here would give CF&lt;CF&lt;Order&gt;&gt; — wrong!</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>Production Pattern: Parallel Enrichment</h2>
+<pre><span class="comment">// Enrich order with 3 parallel calls: user, inventory, shipping</span>
+<span class="type">CompletableFuture</span>&lt;<span class="type">User</span>&gt; userFuture = <span class="type">CompletableFuture</span>.<span class="method">supplyAsync</span>(
+    () -> userService.<span class="method">getUser</span>(order.userId), executor);
+<span class="type">CompletableFuture</span>&lt;<span class="type">Inventory</span>&gt; invFuture = <span class="type">CompletableFuture</span>.<span class="method">supplyAsync</span>(
+    () -> inventoryService.<span class="method">check</span>(order.sku), executor);
+<span class="type">CompletableFuture</span>&lt;<span class="type">ShippingInfo</span>&gt; shipFuture = <span class="type">CompletableFuture</span>.<span class="method">supplyAsync</span>(
+    () -> shippingService.<span class="method">getOptions</span>(order.address), executor);
+
+<span class="type">CompletableFuture</span>.<span class="method">allOf</span>(userFuture, invFuture, shipFuture)
+    .<span class="method">thenApply</span>(v -> <span class="kw">new</span> <span class="type">EnrichedOrder</span>(
+        order, userFuture.<span class="method">join</span>(), invFuture.<span class="method">join</span>(), shipFuture.<span class="method">join</span>()))
+    .<span class="method">exceptionally</span>(ex -> <span class="method">fallbackEnrichedOrder</span>(order));</pre>
+<div class="callout-danger callout"><p><strong>The ForkJoinPool trap:</strong> <code>supplyAsync(supplier)</code> without an executor uses the common ForkJoinPool. If your task blocks (HTTP call, DB query), it starves the shared pool. <strong>Always pass a custom executor for blocking operations.</strong></p></div>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-async"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> CompletableFuture solves Future's blocking + non-composable problems. thenApply = sync transform (map). thenCompose = async next step (flatMap). allOf = wait for all; anyOf = first to complete. Always use custom executor for blocking tasks — default ForkJoinPool is for CPU-bound work only. Handle errors with exceptionally() or handle().
+</div>
+</div>
+<div id="threads-prod" class="page">
+<div class="page-header"><div class="page-tag">Concurrency</div><h1>Thread Pools & Production</h1><p class="subtitle">ThreadPoolExecutor internals, pool sizing, starvation diagnosis, thread dump reading.</p></div>
+
+<div class="concept-section">
+<h2>Thread Pool Types</h2>
+<table><thead><tr><th>Type</th><th>Threads</th><th>Queue</th><th>Use For</th></tr></thead>
+<tbody>
+<tr><td>newFixedThreadPool(n)</td><td>n fixed</td><td>Unbounded</td><td>CPU-bound batch — risk: unbounded queue grows under load</td></tr>
+<tr><td>newCachedThreadPool()</td><td>0 to Integer.MAX</td><td>SynchronousQueue</td><td>Short async bursts — risk: unlimited threads under sustained load</td></tr>
+<tr><td>newSingleThreadExecutor()</td><td>1</td><td>Unbounded</td><td>Sequential processing, ordering guarantees</td></tr>
+<tr><td>newScheduledThreadPool(n)</td><td>n core</td><td>DelayQueue</td><td>Periodic tasks, scheduled jobs</td></tr>
+<tr><td>ThreadPoolExecutor (custom)</td><td>You control all</td><td>You choose</td><td>Production services — only correct choice</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Production ThreadPoolExecutor</h2>
+<pre><span class="type">ThreadPoolExecutor</span> executor = <span class="kw">new</span> <span class="type">ThreadPoolExecutor</span>(
+    10,                               <span class="comment">// corePoolSize</span>
+    20,                               <span class="comment">// maximumPoolSize</span>
+    60L, <span class="type">TimeUnit</span>.SECONDS,           <span class="comment">// keepAliveTime for idle threads > core</span>
+    <span class="kw">new</span> <span class="type">ArrayBlockingQueue</span>&lt;&gt;(500),   <span class="comment">// bounded queue — reject instead of OOM</span>
+    <span class="kw">new</span> <span class="type">ThreadFactory</span>() { ... },     <span class="comment">// named threads for thread dumps</span>
+    <span class="kw">new</span> <span class="type">ThreadPoolExecutor</span>.<span class="method">CallerRunsPolicy</span>() <span class="comment">// backpressure: caller thread runs task</span>
+);</pre>
+<div class="callout callout"><p><strong>CallerRunsPolicy</strong> is the production-safe rejection handler. When queue is full, the calling thread (often HTTP request thread) runs the task itself. This naturally creates backpressure — slow down the caller instead of dropping work or throwing.</p></div>
+</div>
+
+<div class="concept-section">
+<h2>Thread Pool Starvation</h2>
+<p>Starvation occurs when all threads are blocked waiting for results from tasks submitted to the same pool. Classic scenario: CompletableFuture.get() inside a pool task.</p>
+<pre><span class="comment">// Thread pool starvation — pool of 5 threads</span>
+<span class="comment">// Task A submits Task B to same pool, then blocks waiting for B</span>
+<span class="comment">// If all 5 threads are running Task A, Task B can never start</span>
+<span class="comment">// Deadlock with no lock involved</span>
+
+<span class="comment">// Fix: use separate executors for parent and child tasks</span>
+<span class="comment">// Or use CompletableFuture chaining (no blocking)</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>Reading Thread Dumps</h2>
+<pre>Thread-name: payment-worker-3
+   java.lang.Thread.State: BLOCKED (on object monitor)
+     at com.app.PaymentService.processPayment(PaymentService.java:45)
+     - waiting to lock &lt;0x000000076b5be630&gt; (a com.app.PaymentProcessor)
+     - locked by thread: payment-worker-1
+
+<span class="comment">→ BLOCKED means lock contention. Find who owns &lt;0x000000076b5be630&gt;</span>
+<span class="comment">→ payment-worker-1 holds the lock. Is it stuck? Look at its stack.</span>
+
+Thread-name: order-processor-2
+   java.lang.Thread.State: WAITING (on object monitor)
+     at java.lang.Object.wait(Object.java)
+     at com.app.OrderQueue.take(OrderQueue.java:78)
+
+<span class="comment">→ WAITING is normal for queue consumers. They wake on notify().</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-threadprod"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Never use Executors factory methods in production — unbounded queues/threads. ThreadPoolExecutor with bounded queue + CallerRunsPolicy is the right pattern. Pool starvation = tasks blocking on results from same pool. Thread dump: BLOCKED = lock contention (find owner), WAITING = normal queue wait, many BLOCKEDs on same lock = hot spot or deadlock.
+</div>
+</div>
+<div id="jvm-internals" class="page">
+<div class="page-header"><div class="page-tag">JVM & Memory</div><h1>JVM Architecture</h1><p class="subtitle">Memory areas, heap structure, class loading, and memory leak patterns.</p></div>
+
+<div class="concept-section">
+<h2>JVM Memory Areas</h2>
+<table><thead><tr><th>Area</th><th>Per Thread?</th><th>Content</th><th>OOM Risk?</th></tr></thead>
+<tbody>
+<tr><td>Heap</td><td>Shared</td><td>All objects and arrays</td><td>Yes — java.lang.OutOfMemoryError: Java heap space</td></tr>
+<tr><td>Stack</td><td>Per thread</td><td>Stack frames, local vars, operand stack</td><td>StackOverflowError (deep recursion)</td></tr>
+<tr><td>Metaspace</td><td>Shared</td><td>Class metadata, method bytecode</td><td>Yes — MetaSpace, permgen equivalent, no fixed size in Java 8+</td></tr>
+<tr><td>Code Cache</td><td>Shared</td><td>JIT-compiled native code</td><td>CodeCache full → fall back to interpreted mode</td></tr>
+<tr><td>PC Register</td><td>Per thread</td><td>Current instruction pointer</td><td>No</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Heap Generations (G1GC)</h2>
+<p>G1GC divides heap into equal-sized regions (1–32 MB) tagged as Eden, Survivor, Old, or Humongous. Objects start in Eden, survive to Survivor, and graduate to Old gen if they survive enough minor GCs.</p>
+<pre>Young Gen: Eden + Survivor S0 + Survivor S1
+  → Minor GC: fast, stop-the-world, collects Eden + active Survivor
+  → Surviving objects: age++ → if age ≥ MaxTenuringThreshold (default 15) → Old Gen
+
+Old Gen: Long-lived objects
+  → Mixed GC (G1): incremental collection of Old regions
+  → Full GC: stop-the-world, avoid at all costs
+
+Humongous: Objects > 50% of region size → allocated directly in Old gen</pre>
+</div>
+
+<div class="concept-section">
+<h2>Memory Leak Patterns (Production)</h2>
+<table><thead><tr><th>Pattern</th><th>Cause</th><th>Diagnosis</th></tr></thead>
+<tbody>
+<tr><td>Static caches</td><td>Static Map/List grows unbounded</td><td>Old gen growing, heap dump shows large static field</td></tr>
+<tr><td>ThreadLocal leak</td><td>ThreadLocal not removed in thread pool context</td><td>Old gen growth proportional to thread count</td></tr>
+<tr><td>Unclosed resources</td><td>InputStream/Connection held by object chain</td><td>MAT dominator tree shows file descriptors</td></tr>
+<tr><td>Inner class ref</td><td>Anonymous inner class holds reference to enclosing class</td><td>Large enclosing object retained by inner class</td></tr>
+<tr><td>Event listeners</td><td>Registered listeners never unregistered</td><td>Listener list in heap dump keeps growing</td></tr>
+</tbody></table>
+<div class="callout-danger callout"><p><strong>ThreadLocal in thread pools:</strong> If you set a ThreadLocal in a request handler but never call <code>remove()</code>, the thread returns to the pool with that value still set. The next request on that thread inherits it — data leak + potential memory leak as objects are never collected.</p></div>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-jvm"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Heap (shared, objects) + Stack (per-thread, frames) + Metaspace (class metadata, no fixed max) + Code Cache (JIT code). Young gen: Eden → Survivor → Old gen at age 15. Metaspace OOM = class loading leak (often reflection/proxies). ThreadLocal in pools = always remove(). Static caches = common heap leak cause.
+</div>
+</div>
+<div id="jvm-gc" class="page">
+<div class="page-header"><div class="page-tag">JVM & Memory</div><h1>GC & Tuning</h1><p class="subtitle">G1GC internals, ZGC when, JVM flags that matter, and diagnosing GC problems.</p></div>
+
+<div class="concept-section">
+<h2>G1GC (Default since Java 9)</h2>
+<p>G1 collects in three modes: Young GC (fast, STW, clears Eden+Survivor), Mixed GC (incremental Old gen cleanup alongside Young), and Full GC (emergency, full STW — avoid this). The goal is predictable pause times via the <code>MaxGCPauseMillis</code> hint.</p>
+<pre><span class="comment">// Key JVM flags for G1GC in production</span>
+-Xms4g -Xmx4g              <span class="comment">// Set min=max to avoid resize pauses</span>
+-XX:+UseG1GC               <span class="comment">// Explicit (default in Java 9+)</span>
+-XX:MaxGCPauseMillis=200   <span class="comment">// Target pause — G1 adapts region sizes</span>
+-XX:InitiatingHeapOccupancyPercent=45  <span class="comment">// Start Mixed GC when Old gen is 45% full</span>
+-XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:/logs/gc.log
+-XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=20m</pre>
+</div>
+
+<div class="concept-section">
+<h2>ZGC — When to Use It</h2>
+<p>ZGC provides sub-millisecond GC pauses by doing almost all work concurrently. It pays for this with higher CPU usage and slightly lower throughput. Use it when you need predictable latency: payments, trading, real-time APIs.</p>
+<table><thead><tr><th></th><th>G1GC</th><th>ZGC</th></tr></thead>
+<tbody>
+<tr><td>Pause time</td><td>10–200ms typical</td><td>&lt;1ms</td></tr>
+<tr><td>CPU overhead</td><td>Moderate</td><td>Higher (concurrent work)</td></tr>
+<tr><td>Heap size</td><td>All sizes</td><td>Best for large heaps (&gt;8GB)</td></tr>
+<tr><td>Available since</td><td>Java 9</td><td>Java 11 (production-ready Java 15)</td></tr>
+<tr><td>Use when</td><td>General purpose</td><td>Latency-sensitive, large heaps</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Diagnosing GC Problems</h2>
+<table><thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Frequent minor GCs</td><td>High object allocation rate</td><td>Profile allocations, reduce short-lived objects, object pooling</td></tr>
+<tr><td>Old gen growing steadily</td><td>Memory leak or large retained objects</td><td>Heap dump, MAT analysis</td></tr>
+<tr><td>Full GC happening</td><td>Old gen exhausted before Mixed GC keeps up</td><td>Increase IHOP, increase heap, fix memory leak</td></tr>
+<tr><td>Metaspace OOM</td><td>Class loading leak — dynamic proxies, CGLIB, reflection</td><td>Increase -XX:MaxMetaspaceSize or fix the leak</td></tr>
+<tr><td>Long STW pauses</td><td>Humongous allocations, reference processing</td><td>Reduce large object allocation, increase regions</td></tr>
+</tbody></table>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-gc"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> G1GC: Young GC (STW fast) → Mixed GC (incremental Old) → Full GC (avoid!). Set Xms=Xmx. MaxGCPauseMillis=200 is a hint. IHOP=45 starts Mixed GC. ZGC for &lt;1ms pauses, costs CPU, great for large heaps. Frequent Full GC = memory leak or IHOP too low. Metaspace OOM = classloading leak.
+</div>
+</div>
+<div id="jvm-debug" class="page">
+<div class="page-header"><div class="page-tag">JVM & Memory</div><h1>Heap & Thread Dumps</h1><p class="subtitle">Capturing, analyzing, and diagnosing production JVM issues.</p></div>
+
+<div class="concept-section">
+<h2>Capturing Dumps</h2>
+<pre><span class="comment"># Thread dump — get thread states</span>
+jstack &lt;pid&gt;                           <span class="comment"># to console</span>
+kill -3 &lt;pid&gt;                          <span class="comment"># prints to stdout/log</span>
+jcmd &lt;pid&gt; Thread.print               <span class="comment"># preferred modern way</span>
+
+<span class="comment"># Heap dump — on OOM (always set this in production)</span>
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=/dumps/heap.hprof
+
+<span class="comment"># Heap dump on demand</span>
+jmap -dump:format=b,file=/tmp/heap.hprof &lt;pid&gt;
+jcmd &lt;pid&gt; GC.heap_dump /tmp/heap.hprof</pre>
+</div>
+
+<div class="concept-section">
+<h2>Eclipse MAT — Heap Dump Analysis</h2>
+<p>Open the .hprof file in Eclipse Memory Analyzer Tool. First action: run <strong>Leak Suspects</strong> report. It identifies which objects retain the most heap.</p>
+<table><thead><tr><th>MAT Feature</th><th>What to Look For</th></tr></thead>
+<tbody>
+<tr><td>Leak Suspects</td><td>Auto-detected accumulation points — start here</td></tr>
+<tr><td>Dominator Tree</td><td>Objects retaining the most live memory — find the root cause</td></tr>
+<tr><td>Histogram</td><td>Count by class — large counts of unexpected types</td></tr>
+<tr><td>OQL Query</td><td>SELECT * FROM java.util.HashMap WHERE size > 10000</td></tr>
+<tr><td>Retained Heap</td><td>Memory freed if this object were GC'd — the real cost</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Thread Dump Patterns</h2>
+<pre><span class="comment">Pattern 1: Deadlock</span>
+Thread-A: BLOCKED, waiting for lock X, holds lock Y
+Thread-B: BLOCKED, waiting for lock Y, holds lock X
+→ jstack will explicitly say "Found one Java-level deadlock"
+
+<span class="comment">Pattern 2: Hot Lock Contention</span>
+10+ threads BLOCKED on the same lock address
+→ Synchronization bottleneck, needs lock granularity or CAS
+
+<span class="comment">Pattern 3: Stuck DB/HTTP Call</span>
+Thread in RUNNABLE but stuck in socket read
+→ Connection pool exhausted or downstream timeout not configured
+
+<span class="comment">Pattern 4: Thread Pool Full</span>
+All pool threads in WAITING state → task queue backed up
+All pool threads RUNNABLE in same code path → hot method</pre>
+</div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Always enable HeapDumpOnOutOfMemoryError in production. jstack/jcmd for thread dumps, jmap for heap dumps. MAT: start with Leak Suspects, use Dominator Tree for root cause, Histogram for class counts. Thread dump patterns: deadlock (jstack auto-reports), hot lock (10+ BLOCKEDs on same address), stuck I/O (RUNNABLE in socket read).
+</div>
+</div>
+<div id="spring-core" class="page">
+<div class="page-header"><div class="page-tag">Spring Boot</div><h1>DI & Bean Lifecycle</h1><p class="subtitle">IoC container internals, bean lifecycle, constructor vs field injection, AOP proxies.</p></div>
+
+<div class="concept-section">
+<h2>IoC Container</h2>
+<p>The Spring container (ApplicationContext) manages object creation, wiring, and lifecycle. You define what you want (beans + dependencies), Spring determines the construction order and injects everything. This inverts control from your code to the framework.</p>
+<p>At startup: component scan → read @Bean/@Component → build dependency graph → instantiate in dependency order → wire dependencies → run lifecycle callbacks → ready.</p>
+</div>
+
+<div class="concept-section">
+<h2>Bean Lifecycle (10 Steps)</h2>
+<pre>1. Instantiate (call constructor)
+2. Populate properties (setter injection / field injection)
+3. BeanNameAware.setBeanName()
+4. BeanFactoryAware.setBeanFactory()
+5. ApplicationContextAware.setApplicationContext()
+6. @PostConstruct method
+7. InitializingBean.afterPropertiesSet()
+8. Custom init-method
+   ↓ *** AOP PROXY WRAPS THE BEAN HERE ***  ← critical for @Transactional
+9. Bean is ready for use (all injections see the proxy)
+10. @PreDestroy → DisposableBean.destroy() → custom destroy-method</pre>
+<div class="callout callout"><p><strong>Why this matters:</strong> @Transactional, @Async, @Cacheable all work through AOP proxies created at step 8. If a bean calls its own method directly (self-invocation), it bypasses the proxy — the advice never runs. This is the most common Spring production bug.</p></div>
+</div>
+
+<div class="concept-section">
+<h2>Constructor vs Field Injection</h2>
+<table><thead><tr><th></th><th>Constructor Injection</th><th>Field Injection (@Autowired)</th></tr></thead>
+<tbody>
+<tr><td>Testability</td><td>✓ No Spring needed in unit tests</td><td>✗ Needs Spring context or reflection hacks</td></tr>
+<tr><td>Immutability</td><td>✓ Dependencies can be final</td><td>✗ Fields cannot be final</td></tr>
+<tr><td>Circular deps</td><td>✗ Fails fast at startup</td><td>✓ Allows circular deps (bad habit)</td></tr>
+<tr><td>Mandatory deps</td><td>✓ Clear what's required</td><td>✗ Optional silently — NPE at runtime</td></tr>
+<tr><td>Spring team preference</td><td>✓ Recommended</td><td>✗ Discouraged</td></tr>
+</tbody></table>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-spring"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Spring IoC = you declare beans, container wires them. Bean lifecycle: constructor → property injection → @PostConstruct → AOP proxy wraps bean → ready. @Transactional/@Async work via proxy at step 8 — self-invocation bypasses proxy. Always prefer constructor injection: testable, immutable, mandatory deps enforced.
+</div>
+</div>
+<div id="spring-tx" class="page">
+<div class="page-header"><div class="page-tag">Spring Boot</div><h1>@Transactional Deep Dive</h1><p class="subtitle">The most important Spring topic for senior interviews. Propagation, isolation, self-invocation, rollback traps.</p></div>
+
+<div class="concept-section">
+<h2>The Self-Invocation Bug</h2>
+<p>@Transactional works by wrapping your bean in an AOP proxy. When external code calls your method, it goes through the proxy, which opens/commits/rolls back the transaction. When you call a method from within the same class (<code>this.method()</code>), you bypass the proxy — Spring never sees the call.</p>
+<pre><span class="kw">@Service</span>
+<span class="kw">class</span> <span class="type">OrderService</span> {
+    <span class="kw">public void</span> <span class="method">processOrder</span>(Order order) {
+        <span class="comment">// BROKEN: self-invocation bypasses proxy, no transaction!</span>
+        <span class="method">saveOrderWithTx</span>(order);
+    }
+    <span class="kw">@Transactional</span>
+    <span class="kw">public void</span> <span class="method">saveOrderWithTx</span>(Order order) { repo.<span class="method">save</span>(order); }
+}
+
+<span class="comment">// Fix 1: inject self</span>
+<span class="kw">@Autowired @Lazy private</span> <span class="type">OrderService</span> self;
+self.<span class="method">saveOrderWithTx</span>(order); <span class="comment">// goes through proxy</span>
+
+<span class="comment">// Fix 2: move to separate bean (cleanest)</span>
+<span class="comment">// Fix 3: AopContext.currentProxy() (fragile, avoid)</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>Propagation Types</h2>
+<table><thead><tr><th>Propagation</th><th>Behavior</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td>REQUIRED (default)</td><td>Join existing tx, create if none</td><td>Most service methods</td></tr>
+<tr><td>REQUIRES_NEW</td><td>Always new tx, suspend existing</td><td>Audit logging — must commit even if caller rolls back</td></tr>
+<tr><td>SUPPORTS</td><td>Join tx if exists, no tx if none</td><td>Read-only methods that work either way</td></tr>
+<tr><td>NOT_SUPPORTED</td><td>Suspend tx, run without tx</td><td>Long-running reports outside tx scope</td></tr>
+<tr><td>MANDATORY</td><td>Must have existing tx, throw if none</td><td>Internal methods that must always be called in a tx</td></tr>
+<tr><td>NEVER</td><td>Must have no tx, throw if one exists</td><td>Methods that must not run in tx (bulk export)</td></tr>
+<tr><td>NESTED</td><td>Savepoint within existing tx</td><td>Partial rollback — rarely needed</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Rollback Rules — The Silent Kill</h2>
+<pre><span class="comment">// DEFAULT: only RuntimeException and Error trigger rollback</span>
+<span class="comment">// Checked exceptions DO NOT roll back by default</span>
+
+<span class="kw">@Transactional</span>
+<span class="kw">public void</span> <span class="method">saveOrder</span>(Order o) <span class="kw">throws</span> <span class="type">IOException</span> {
+    repo.<span class="method">save</span>(o);
+    <span class="kw">if</span> (someCondition) <span class="kw">throw new</span> <span class="type">IOException</span>(<span class="str">"file error"</span>); <span class="comment">// COMMITS!</span>
+}
+
+<span class="comment">// Also dangerous: catch-and-swallow</span>
+<span class="kw">@Transactional</span>
+<span class="kw">public void</span> <span class="method">processOrder</span>(Order o) {
+    <span class="kw">try</span> {
+        paymentService.<span class="method">charge</span>(o); <span class="comment">// throws RuntimeException</span>
+    } <span class="kw">catch</span> (<span class="type">Exception</span> e) {
+        log.<span class="method">error</span>(<span class="str">"failed"</span>, e); <span class="comment">// swallowed! transaction commits!</span>
+    }
+    orderRepo.<span class="method">save</span>(o); <span class="comment">// saved even though payment failed</span>
+}
+
+<span class="comment">// Fix: explicit rollback rules</span>
+<span class="kw">@Transactional</span>(rollbackFor = Exception.<span class="kw">class</span>)
+<span class="kw">@Transactional</span>(noRollbackFor = <span class="type">OptimisticLockException</span>.<span class="kw">class</span>)</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-tx"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> @Transactional = AOP proxy. Self-invocation bypasses proxy = no transaction. Fix: separate bean or inject self. REQUIRED=join or create, REQUIRES_NEW=always new (audit logs). Rollback only on RuntimeException by default — checked exceptions silently commit. Catch-and-swallow = silent commit trap. Add rollbackFor=Exception.class when needed.
+</div>
+</div>
+<div id="spring-data" class="page">
+<div class="page-header"><div class="page-tag">Spring Boot</div><h1>JDBC & JPA Pitfalls</h1><p class="subtitle">N+1 problem, JPA entity graphs, JdbcTemplate patterns, and batch processing.</p></div>
+
+<div class="concept-section">
+<h2>N+1 Problem — Production Killer</h2>
+<p>N+1 happens when you load N parent entities, then JPA fires one extra query per parent to load lazy associations. For 1000 orders with lazy-loaded items, that's 1001 queries instead of 1.</p>
+<pre><span class="comment">// N+1 trigger — looks innocent</span>
+List&lt;Order&gt; orders = orderRepo.<span class="method">findAll</span>();  <span class="comment">// Query 1: SELECT * FROM orders</span>
+<span class="kw">for</span> (Order o : orders) {
+    System.out.<span class="method">println</span>(o.<span class="method">getItems</span>().<span class="method">size</span>());  <span class="comment">// Query 2..N: SELECT * FROM order_items WHERE order_id=?</span>
+}
+
+<span class="comment">// Fix 1: JOIN FETCH in JPQL</span>
+<span class="kw">@Query</span>(<span class="str">"SELECT o FROM Order o JOIN FETCH o.items WHERE o.status = :status"</span>)
+List&lt;Order&gt; <span class="method">findWithItems</span>(String status);
+
+<span class="comment">// Fix 2: @EntityGraph</span>
+<span class="kw">@EntityGraph</span>(attributePaths = <span class="str">"items"</span>)
+List&lt;Order&gt; <span class="method">findByStatus</span>(String status);
+
+<span class="comment">// Fix 3: @BatchSize (collection-level) — reduces to N/batchSize queries</span>
+<span class="kw">@BatchSize</span>(size = 25)
+<span class="kw">@OneToMany</span>
+List&lt;OrderItem&gt; items;</pre>
+</div>
+
+<div class="concept-section">
+<h2>JdbcTemplate Patterns</h2>
+<pre><span class="comment">// Named parameters (prefer NamedParameterJdbcTemplate)</span>
+String sql = <span class="str">"SELECT * FROM orders WHERE customer_id = :customerId AND status = :status"</span>;
+Map&lt;String, Object&gt; params = Map.<span class="method">of</span>(<span class="str">"customerId"</span>, id, <span class="str">"status"</span>, <span class="str">"ACTIVE"</span>);
+List&lt;Order&gt; orders = namedJdbc.<span class="method">query</span>(sql, params, orderRowMapper);
+
+<span class="comment">// Batch update for bulk inserts (critical for performance)</span>
+String insertSql = <span class="str">"INSERT INTO order_events(id, type, payload) VALUES (?,?,?)"</span>;
+jdbcTemplate.<span class="method">batchUpdate</span>(insertSql, events, 500, (ps, event) -> {
+    ps.<span class="method">setString</span>(1, event.<span class="method">getId</span>());
+    ps.<span class="method">setString</span>(2, event.<span class="method">getType</span>());
+    ps.<span class="method">setString</span>(3, event.<span class="method">getPayload</span>());
+}); <span class="comment">// batches into groups of 500 — much faster than 1-by-1</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-data"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> N+1 = 1 parent query + N child queries. Fix: JOIN FETCH in JPQL, @EntityGraph on repository method, or @BatchSize on collection. Detect with hibernate.show_sql=true or slow query logs. JdbcTemplate: use NamedParameterJdbcTemplate for readable queries, batchUpdate for bulk ops.
+</div>
+</div>
+<div id="spring-async" class="page">
+<div class="page-header"><div class="page-tag">Spring Boot</div><h1>Async & Caching</h1><p class="subtitle">@Async thread pool configuration, @Cacheable patterns, and cache stampede.</p></div>
+
+<div class="concept-section">
+<h2>@Async — Never Use Default</h2>
+<pre><span class="comment">// Default @Async uses SimpleAsyncTaskExecutor — creates NEW thread per call</span>
+<span class="comment">// No pooling, no limits, no back-pressure</span>
+
+<span class="comment">// Production: configure ThreadPoolTaskExecutor</span>
+<span class="kw">@Bean</span>
+<span class="kw">public</span> <span class="type">Executor</span> <span class="method">asyncExecutor</span>() {
+    <span class="type">ThreadPoolTaskExecutor</span> exec = <span class="kw">new</span> <span class="type">ThreadPoolTaskExecutor</span>();
+    exec.<span class="method">setCorePoolSize</span>(10);
+    exec.<span class="method">setMaxPoolSize</span>(20);
+    exec.<span class="method">setQueueCapacity</span>(200);
+    exec.<span class="method">setThreadNamePrefix</span>(<span class="str">"async-"</span>);
+    exec.<span class="method">setRejectedExecutionHandler</span>(<span class="kw">new</span> <span class="type">ThreadPoolExecutor</span>.<span class="method">CallerRunsPolicy</span>());
+    exec.<span class="method">initialize</span>();
+    <span class="kw">return</span> exec;
+}
+<span class="kw">@Async</span>(<span class="str">"asyncExecutor"</span>)
+<span class="kw">public</span> <span class="type">CompletableFuture</span>&lt;<span class="type">Void</span>&gt; <span class="method">sendNotification</span>(String userId) { ... }</pre>
+</div>
+
+<div class="concept-section">
+<h2>@Cacheable Patterns</h2>
+<pre><span class="comment">// Conditional caching</span>
+<span class="kw">@Cacheable</span>(value = <span class="str">"pricing"</span>, key = <span class="str">"#sku"</span>, unless = <span class="str">"#result == null"</span>)
+<span class="kw">public</span> <span class="type">Price</span> <span class="method">getPrice</span>(String sku) { ... }
+
+<span class="comment">// Evict on update</span>
+<span class="kw">@CacheEvict</span>(value = <span class="str">"pricing"</span>, key = <span class="str">"#sku"</span>)
+<span class="kw">public void</span> <span class="method">updatePrice</span>(String sku, <span class="type">BigDecimal</span> newPrice) { ... }
+
+<span class="comment">// Update cache value</span>
+<span class="kw">@CachePut</span>(value = <span class="str">"users"</span>, key = <span class="str">"#user.id"</span>)
+<span class="kw">public</span> <span class="type">User</span> <span class="method">saveUser</span>(<span class="type">User</span> user) { ... }
+
+<span class="comment">// Cache stampede: many threads miss at once → all query DB simultaneously</span>
+<span class="comment">// Fix: use Caffeine caffeine.cache.spec=expireAfterWrite=5m,maximumSize=1000</span>
+<span class="comment">// with refreshAfterWrite instead of expireAfterWrite for hot keys</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-async-spring"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> @Async default = new thread per call (dangerous). Always configure ThreadPoolTaskExecutor. Self-invocation breaks @Async same as @Transactional. @Cacheable key defaults to method params — use unless="#result==null" to avoid caching nulls. Cache stampede = concurrent misses hitting DB. Fix with refreshAfterWrite (Caffeine) instead of expire.
+</div>
+</div>
+<div id="db-acid" class="page">
+<div class="page-header"><div class="page-tag">Database</div><h1>ACID & Transactions</h1><p class="subtitle">What ACID actually means, connection pooling, and HikariCP tuning.</p></div>
+
+<div class="concept-section">
+<h2>ACID — Production Reality</h2>
+<table><thead><tr><th>Property</th><th>Means</th><th>Production Impact</th></tr></thead>
+<tbody>
+<tr><td><strong>A</strong>tomicity</td><td>All or nothing — partial commits don't exist</td><td>Payment + inventory deduction must both succeed or both fail. Use transactions.</td></tr>
+<tr><td><strong>C</strong>onsistency</td><td>DB moves from one valid state to another</td><td>Enforced by constraints (FK, check), triggers, and application logic</td></tr>
+<tr><td><strong>I</strong>solation</td><td>Concurrent transactions don't interfere</td><td>Choose isolation level based on data freshness vs concurrency tradeoff</td></tr>
+<tr><td><strong>D</strong>urability</td><td>Committed data survives crashes</td><td>WAL (Write-Ahead Log) ensures this — even if crash occurs, log is replayed</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>HikariCP Production Config</h2>
+<pre><span class="comment"># application.properties</span>
+spring.datasource.hikari.maximum-pool-size=20
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.connection-timeout=30000     <span class="comment"># 30s to get connection</span>
+spring.datasource.hikari.idle-timeout=600000          <span class="comment"># 10min before idle closes</span>
+spring.datasource.hikari.max-lifetime=1800000         <span class="comment"># 30min max connection age</span>
+spring.datasource.hikari.leak-detection-threshold=5000 <span class="comment"># warn if connection held 5s</span></pre>
+<div class="callout callout"><p><strong>Pool sizing rule:</strong> <code>(CPU cores × 2) + effective spindle count</code>. For most cloud VMs (4 cores, SSD): 9–10 connections is often sufficient. Too many connections wastes resources and causes DB context switching. Measure, don't guess.</p></div>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-acid"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> ACID: Atomicity (all/nothing), Consistency (valid state), Isolation (concurrent tx don't interfere), Durability (committed = permanent via WAL). HikariCP: max-pool-size = cores×2+1 as starting point. leak-detection-threshold catches connections not returned to pool. connection-timeout = how long to wait for a pool connection.
+</div>
+</div>
+<div id="db-indexing" class="page">
+<div class="page-header"><div class="page-tag">Database</div><h1>Indexing & Optimization</h1><p class="subtitle">B-tree internals, composite index rules, explain plan reading, and Oracle-specific tuning.</p></div>
+
+<div class="concept-section">
+<h2>Index Types</h2>
+<table><thead><tr><th>Type</th><th>Best For</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>B-Tree (default)</td><td>Equality, range, ORDER BY, &gt;/&lt;</td><td>90% of your indexes should be this</td></tr>
+<tr><td>Hash</td><td>Exact equality only</td><td>Not range-capable; MySQL/Postgres</td></tr>
+<tr><td>Bitmap (Oracle)</td><td>Low-cardinality columns (status, gender)</td><td>Extremely bad for OLTP — lock contention on update</td></tr>
+<tr><td>Function-based</td><td>Queries on expressions: UPPER(email)</td><td>Oracle: create index on UPPER(email) for case-insensitive search</td></tr>
+<tr><td>Composite</td><td>Multi-column WHERE, covering index</td><td>Column order matters — left-prefix rule</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Composite Index Left-Prefix Rule</h2>
+<p>Index on (a, b, c) is usable for queries on (a), (a,b), (a,b,c) — but NOT (b), (c), (b,c). The leftmost column must be in the WHERE clause.</p>
+<pre><span class="comment">-- Index: (customer_id, order_date, status)</span>
+SELECT * FROM orders WHERE customer_id = 5;              <span class="comment">-- ✓ uses index</span>
+SELECT * FROM orders WHERE customer_id = 5 AND order_date > '2024-01-01'; <span class="comment">-- ✓</span>
+SELECT * FROM orders WHERE order_date > '2024-01-01';    <span class="comment">-- ✗ skips left column</span>
+
+<span class="comment">-- Oracle EXPLAIN PLAN: bad</span>
+TABLE ACCESS FULL | ORDERS | Rows: 50000
+<span class="comment">-- Oracle EXPLAIN PLAN: good</span>
+INDEX RANGE SCAN | ORDERS_CUST_IDX | Rows: 12</pre>
+</div>
+
+<div class="concept-section">
+<h2>Why Indexes Get Suppressed</h2>
+<table><thead><tr><th>Cause</th><th>Example</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Function on column</td><td>WHERE UPPER(name) = 'JOHN'</td><td>Function-based index on UPPER(name)</td></tr>
+<tr><td>Implicit type conversion</td><td>WHERE user_id = '123' (int col)</td><td>Match types exactly</td></tr>
+<tr><td>Low selectivity</td><td>WHERE status = 'ACTIVE' (80% rows)</td><td>Add more selective column to composite index</td></tr>
+<tr><td>Leading wildcard</td><td>WHERE name LIKE '%smith%'</td><td>Full-text search or search engine</td></tr>
+</tbody></table>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-indexing"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> B-tree = default, range-capable. Composite index left-prefix rule: (a,b,c) → queries on (a), (a,b), (a,b,c) work, (b) alone doesn't. Index suppressed by: functions on column, type mismatch, low selectivity, leading wildcard. Bitmap indexes are OLTP killers. Oracle EXPLAIN PLAN: INDEX RANGE SCAN good, TABLE ACCESS FULL investigate.
+</div>
+</div>
+<div id="db-locking" class="page">
+<div class="page-header"><div class="page-tag">Database</div><h1>Locking & Isolation</h1><p class="subtitle">Optimistic vs pessimistic, isolation levels, read phenomena, and JPA locking patterns.</p></div>
+
+<div class="concept-section">
+<h2>Isolation Levels & Read Phenomena</h2>
+<table><thead><tr><th>Level</th><th>Dirty Read</th><th>Non-repeatable Read</th><th>Phantom Read</th><th>Use When</th></tr></thead>
+<tbody>
+<tr><td>READ UNCOMMITTED</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Almost never — analytics approximation only</td></tr>
+<tr><td>READ COMMITTED (Oracle default)</td><td>No</td><td>Yes</td><td>Yes</td><td>Most OLTP — good balance</td></tr>
+<tr><td>REPEATABLE READ (MySQL default)</td><td>No</td><td>No</td><td>Yes</td><td>When re-reading same row must be consistent</td></tr>
+<tr><td>SERIALIZABLE</td><td>No</td><td>No</td><td>No</td><td>Financial, inventory, when consistency > concurrency</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Optimistic vs Pessimistic Locking</h2>
+<table><thead><tr><th></th><th>Optimistic (@Version)</th><th>Pessimistic (SELECT FOR UPDATE)</th></tr></thead>
+<tbody>
+<tr><td>Mechanism</td><td>Version column checked on UPDATE</td><td>DB row lock held for tx duration</td></tr>
+<tr><td>Concurrency</td><td>High — no blocking on read</td><td>Low — readers block on locked rows</td></tr>
+<tr><td>Failure mode</td><td>OptimisticLockException on conflict</td><td>Timeout or deadlock</td></tr>
+<tr><td>Use when</td><td>Low-conflict: product updates, user profiles</td><td>High-conflict: inventory decrement, seat booking</td></tr>
+</tbody></table>
+<pre><span class="comment">// Optimistic: @Version handles it automatically</span>
+<span class="kw">@Entity</span>
+<span class="kw">class</span> <span class="type">Product</span> {
+    <span class="kw">@Version private</span> Long version; <span class="comment">// UPDATE checks version, throws OptimisticLockException</span>
+}
+
+<span class="comment">// Pessimistic: explicit lock</span>
+<span class="kw">@Lock</span>(<span class="type">LockModeType</span>.PESSIMISTIC_WRITE)
+<span class="kw">@Query</span>(<span class="str">"SELECT i FROM Inventory i WHERE i.sku = :sku"</span>)
+<span class="type">Optional</span>&lt;<span class="type">Inventory</span>&gt; <span class="method">findBySkuForUpdate</span>(String sku);
+<span class="comment">// → SELECT ... FOR UPDATE in SQL</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-locking"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Dirty read = see uncommitted data. Non-repeatable = same row changes between reads in same tx. Phantom = new rows appear in range query. Oracle defaults to READ COMMITTED. Optimistic (@Version) = check on update, high concurrency, retry on conflict. Pessimistic (FOR UPDATE) = lock on read, serialize access, use for inventory/seats.
+</div>
+</div>
+<div id="kafka-core" class="page">
+<div class="page-header"><div class="page-tag">Kafka & Distributed</div><h1>Kafka Internals</h1><p class="subtitle">Partitions, consumer groups, ordering guarantees, at-least-once vs exactly-once, DLQ.</p></div>
+
+<div class="concept-section">
+<h2>Partitions & Ordering</h2>
+<p>Kafka guarantees ordering <strong>within a partition</strong>, not across partitions. If ordering matters (all events for a given order), use the order ID as the message key — Kafka routes all messages with the same key to the same partition.</p>
+<pre><span class="comment">// Ensure all events for an order go to same partition</span>
+ProducerRecord&lt;String, OrderEvent&gt; record = 
+    <span class="kw">new</span> ProducerRecord&lt;&gt;(<span class="str">"order-events"</span>, order.getId(), event);
+<span class="comment">// key = orderId → same partition → ordered delivery to consumer</span></pre>
+<div class="callout-danger callout"><p><strong>Consumer group rule:</strong> Within a consumer group, each partition is consumed by exactly ONE consumer. If you have 10 partitions and 15 consumers in the same group, 5 consumers are idle. Scale consumers up to partition count.</p></div>
+</div>
+
+<div class="concept-section">
+<h2>At-Least-Once vs Exactly-Once</h2>
+<p>Kafka's default is at-least-once: messages can be redelivered on failure. "Exactly-once" requires idempotent producers + transactional APIs + careful consumer design. In practice: design consumers to be idempotent, not rely on exactly-once.</p>
+<pre><span class="comment">// Idempotent consumer pattern</span>
+<span class="kw">@KafkaListener</span>(topics = <span class="str">"payments"</span>)
+<span class="kw">public void</span> <span class="method">handle</span>(<span class="type">PaymentEvent</span> event) {
+    <span class="kw">if</span> (processedRepo.<span class="method">existsById</span>(event.<span class="method">getEventId</span>())) {
+        log.<span class="method">info</span>(<span class="str">"Skipping duplicate event: {}"</span>, event.<span class="method">getEventId</span>());
+        <span class="kw">return</span>; <span class="comment">// idempotent: skip if already processed</span>
+    }
+    <span class="comment">// process...</span>
+    processedRepo.<span class="method">save</span>(<span class="kw">new</span> <span class="type">ProcessedEvent</span>(event.<span class="method">getEventId</span>()));
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>Dead Letter Queue Pattern</h2>
+<table><thead><tr><th>Scenario</th><th>Retry?</th><th>DLQ?</th></tr></thead>
+<tbody>
+<tr><td>Transient error (network, DB timeout)</td><td>Yes — with backoff</td><td>After max retries</td></tr>
+<tr><td>Poison message (bad schema, parse error)</td><td>No</td><td>Immediately</td></tr>
+<tr><td>Business validation failure</td><td>No</td><td>Optional — depends on workflow</td></tr>
+<tr><td>Downstream service unavailable</td><td>Yes</td><td>After circuit open</td></tr>
+</tbody></table>
+<pre><span class="comment"># Spring Kafka DLQ config</span>
+spring.kafka.consumer.properties.spring.json.trusted.packages=*
+spring.kafka.listener.ack-mode=manual
+<span class="comment"># DeadLetterPublishingRecoverer routes to topic.DLT after max retries</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>Production Config</h2>
+<pre><span class="comment">// Producer — reliability first</span>
+acks=all                    <span class="comment">// wait for all ISR replicas</span>
+retries=Integer.MAX_VALUE
+enable.idempotence=true     <span class="comment">// dedup retries on broker side</span>
+max.in.flight.requests.per.connection=5 <span class="comment">// with idempotence, ordering preserved</span>
+
+<span class="comment">// Consumer — control offset commit</span>
+enable.auto.commit=false    <span class="comment">// NEVER auto-commit in critical flows</span>
+isolation.level=read_committed <span class="comment">// for transactional producers</span>
+max.poll.records=100        <span class="comment">// tune for processing time</span>
+max.poll.interval.ms=300000 <span class="comment">// must process 100 records in 5min</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-kafka"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Ordering = within partition only. Key-based routing for ordered events. 1 partition = 1 consumer in group max. At-least-once is default — design idempotent consumers. DLQ: transient = retry then DLQ; poison message = immediate DLQ. acks=all + enable.idempotence=true for reliable producer. Never auto-commit in production.
+</div>
+</div>
+<div id="kafka-patterns" class="page">
+<div class="page-header"><div class="page-tag">Kafka & Distributed</div><h1>Patterns & Reliability</h1><p class="subtitle">Event-driven patterns, Outbox, CQRS, consumer lag monitoring.</p></div>
+
+<div class="concept-section">
+<h2>Event Design: Thin vs Fat Events</h2>
+<table><thead><tr><th>Style</th><th>Payload</th><th>Tradeoff</th></tr></thead>
+<tbody>
+<tr><td>Thin event</td><td>Just the ID: {"orderId": "123", "event": "PLACED"}</td><td>Consumers must query for data. More coupling. Less data on topic.</td></tr>
+<tr><td>Fat event</td><td>Full snapshot: order + items + customer</td><td>Self-contained. No query needed. Schema evolution harder.</td></tr>
+</tbody></table>
+<p>Prefer fat events for async workflows where consumers need to act independently. Thin events for audit/notification scenarios where consumers can query.</p>
+</div>
+
+<div class="concept-section">
+<h2>Outbox Pattern — Solve Dual Write</h2>
+<p>The dual-write problem: you need to save to DB and publish to Kafka atomically. If your service crashes between the two, you get inconsistency. The Outbox pattern solves this by writing to an outbox table inside the same DB transaction, then a separate process publishes from the outbox.</p>
+<pre><span class="comment">// Step 1: In same @Transactional: save entity + write to outbox table</span>
+<span class="kw">@Transactional</span>
+<span class="kw">public void</span> <span class="method">placeOrder</span>(<span class="type">Order</span> order) {
+    orderRepo.<span class="method">save</span>(order);
+    outboxRepo.<span class="method">save</span>(<span class="kw">new</span> <span class="type">OutboxEvent</span>(<span class="str">"ORDER_PLACED"</span>, toJson(order)));
+    <span class="comment">// Both committed atomically — no dual-write risk</span>
+}
+
+<span class="comment">// Step 2: Separate publisher (polling or CDC via Debezium)</span>
+<span class="comment">// Reads unprocessed outbox events → publishes to Kafka → marks as published</span></pre>
+</div>
+
+<div class="concept-section">
+<h2>Consumer Lag Monitoring</h2>
+<pre><span class="comment"># Check consumer lag</span>
+kafka-consumer-groups.sh --bootstrap-server broker:9092 \
+  --describe --group order-processors
+
+<span class="comment">GROUP              TOPIC       PARTITION  CURRENT-OFFSET  LOG-END  LAG</span>
+<span class="comment">order-processors   orders      0          10400           10450    50   ← healthy</span>
+<span class="comment">order-processors   orders      1          8900            12300    3400 ← problem!</span>
+
+<span class="comment">Interpretation:</span>
+<span class="comment">Lag 0-100: healthy</span>
+<span class="comment">Lag growing: consumer too slow or down</span>
+<span class="comment">Lag on one partition only: single-consumer bottleneck or hot partition</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-kafka-patterns"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Fat events = self-contained, great for async workflows. Outbox pattern solves dual-write: save entity + outbox row in same TX, separate publisher reads outbox. CQRS = separate read/write models, Kafka as event log for read side sync. Monitor consumer lag — growing lag = consumer slow or crashed. Alert on lag > threshold.
+</div>
+</div>
+<div id="distributed" class="page">
+<div class="page-header"><div class="page-tag">Kafka & Distributed</div><h1>CAP, Saga, Resiliency</h1><p class="subtitle">CAP theorem, Saga pattern, circuit breakers, and distributed transaction tradeoffs.</p></div>
+
+<div class="concept-section">
+<h2>CAP Theorem — Practical View</h2>
+<p>In a network partition (which always happens eventually), you choose between Consistency (all nodes see the same data) or Availability (every request gets a response). You cannot have both during a partition.</p>
+<table><thead><tr><th>Choice</th><th>Examples</th><th>When to Choose</th></tr></thead>
+<tbody>
+<tr><td>CP (Consistency + Partition Tolerance)</td><td>HBase, Zookeeper, etcd, MongoDB (default)</td><td>Financial systems — stale data = lost money</td></tr>
+<tr><td>AP (Availability + Partition Tolerance)</td><td>Cassandra, DynamoDB, Couchbase</td><td>Catalog, social feeds — eventual consistency OK</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>Saga Pattern</h2>
+<p>Sagas replace distributed transactions (2PC) with a sequence of local transactions with compensating actions. If step N fails, compensating transactions for steps 1..N-1 are executed.</p>
+<table><thead><tr><th></th><th>Choreography</th><th>Orchestration</th></tr></thead>
+<tbody>
+<tr><td>Coordination</td><td>Each service publishes events, others react</td><td>Central orchestrator service directs steps</td></tr>
+<tr><td>Coupling</td><td>Loose — services don't know each other</td><td>Tighter — orchestrator knows all steps</td></tr>
+<tr><td>Visibility</td><td>Hard — flow is implicit in events</td><td>Easy — single class shows the flow</td></tr>
+<tr><td>Use when</td><td>Simple flows, clear event ownership</td><td>Complex flows, need explicit state tracking</td></tr>
+</tbody></table>
+<pre><span class="comment">// Orchestration saga: order placement</span>
+<span class="kw">class</span> <span class="type">OrderSaga</span> {
+    <span class="kw">void</span> <span class="method">execute</span>(<span class="type">OrderCommand</span> cmd) {
+        <span class="comment">// Step 1</span>
+        inventoryService.<span class="method">reserve</span>(cmd.sku);        <span class="comment">// on failure: nothing to compensate</span>
+        <span class="comment">// Step 2</span>
+        paymentService.<span class="method">charge</span>(cmd.amount);         <span class="comment">// on failure: inventory.release()</span>
+        <span class="comment">// Step 3</span>
+        notificationService.<span class="method">notify</span>(cmd.customerId); <span class="comment">// on failure: payment.refund() + inventory.release()</span>
+    }
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>Circuit Breaker (Resilience4j)</h2>
+<pre><span class="kw">@CircuitBreaker</span>(name = <span class="str">"inventoryService"</span>, fallbackMethod = <span class="str">"inventoryFallback"</span>)
+<span class="kw">public</span> <span class="type">InventoryStatus</span> <span class="method">checkInventory</span>(String sku) {
+    <span class="kw">return</span> inventoryClient.<span class="method">check</span>(sku);
+}
+<span class="kw">public</span> <span class="type">InventoryStatus</span> <span class="method">inventoryFallback</span>(String sku, <span class="type">Exception</span> ex) {
+    <span class="kw">return</span> <span class="type">InventoryStatus</span>.UNKNOWN; <span class="comment">// degrade gracefully</span>
+}
+
+<span class="comment">// States: CLOSED (normal) → OPEN (failing, use fallback) → HALF_OPEN (testing recovery)</span>
+<span class="comment">// Config: slidingWindowSize=10, failureRateThreshold=50%, waitDurationInOpenState=30s</span></pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-distributed"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> CAP: can't have C+A during partition. CP = consistent but may reject. AP = available but stale. Saga = local TXs + compensating actions. No 2PC. Choreography = events, loose coupling. Orchestration = central flow, visible state. Circuit breaker: CLOSED → OPEN (failures) → HALF_OPEN (probe) → CLOSED. Always define fallback.
+</div>
+</div>
+<div id="sysdesign-patterns" class="page">
+<div class="page-header"><div class="page-tag">System Design</div><h1>Core Patterns</h1><p class="subtitle">Interview framework, caching strategies, DB scaling, and API design patterns.</p></div>
+
+<div class="concept-section">
+<h2>5-Step Interview Framework</h2>
+<pre>1. CLARIFY requirements (5 min)
+   → Scale: DAU, QPS, data volume, SLA
+   → Functional requirements (what it does)
+   → Non-functional requirements (latency, consistency, availability)
+   → Out of scope (what you're not designing today)
+
+2. ESTIMATE capacity
+   → Storage: events × size × retention
+   → Traffic: QPS = DAU × requests/day / 86400
+   → Bandwidth: QPS × payload size
+
+3. HIGH-LEVEL design (sketch boxes + arrows)
+   → Client → API Gateway → Service → DB/Cache/Queue
+
+4. DEEP DIVE one or two components
+   → Pick what's interesting or what they've hinted at
+   → Walk through data flow, failure scenarios, schema
+
+5. TRADE-OFFS and scale discussion
+   → What breaks first? How do you detect it?
+   → What would you change with 10x traffic?</pre>
+</div>
+
+<div class="concept-section">
+<h2>Caching Strategies</h2>
+<table><thead><tr><th>Strategy</th><th>How</th><th>Best For</th></tr></thead>
+<tbody>
+<tr><td>Cache-aside (Lazy)</td><td>App checks cache → miss → load DB → write cache</td><td>Most use cases. DB is source of truth.</td></tr>
+<tr><td>Write-through</td><td>Write to cache + DB synchronously</td><td>Read-heavy, low write, strong consistency</td></tr>
+<tr><td>Write-behind (async)</td><td>Write to cache, async flush to DB</td><td>Write-heavy, tolerate slight data loss risk</td></tr>
+<tr><td>Read-through</td><td>Cache fetches from DB on miss (transparent)</td><td>Cache as primary interface (Redis + plugin)</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>DB Scaling Patterns</h2>
+<table><thead><tr><th>Pattern</th><th>What It Solves</th><th>Complexity</th></tr></thead>
+<tbody>
+<tr><td>Read replicas</td><td>Read-heavy load, reporting queries</td><td>Low — but replication lag to handle</td></tr>
+<tr><td>Vertical scaling</td><td>More CPU/RAM before adding complexity</td><td>Zero — but has ceiling</td></tr>
+<tr><td>Connection pooling (PgBouncer, HikariCP)</td><td>DB connection exhaustion</td><td>Low</td></tr>
+<tr><td>CQRS + event sourcing</td><td>Separate read/write models for complex domains</td><td>High — introduces eventual consistency</td></tr>
+<tr><td>Horizontal sharding</td><td>Write throughput beyond single node</td><td>Very high — cross-shard queries, rebalancing</td></tr>
+</tbody></table>
+</div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Interview: Clarify → Estimate → High-level → Deep dive → Trade-offs. Cache-aside is default (cache miss → DB → write cache). Read replicas for read scaling before sharding. CQRS = separate read/write models. Sharding = last resort, maximum complexity. Always discuss failure modes and detection.
+</div>
+</div>
+<div id="sysdesign-examples" class="page">
+<div class="page-header"><div class="page-tag">System Design</div><h1>Design Examples</h1><p class="subtitle">Payment system, Notification system, URL shortener — interview-ready walkthroughs.</p></div>
+
+<div class="concept-section">
+<h2>Payment System</h2>
+<p><strong>Key requirements:</strong> Exactly-once money movement, full audit trail, idempotent API, handle partial failures.</p>
+<pre>API → idempotency key check (Redis/DB) → pessimistic lock accounts
+    → debit source (REQUIRES_NEW TX for audit log)
+    → credit destination
+    → publish to Kafka (Outbox pattern)
+    → return receipt
+
+Idempotency: client sends unique key → server stores (key, result) → on retry, return stored result
+Audit: @Transactional(propagation=REQUIRES_NEW) for audit entries — commits even if parent rolls back
+Reconciliation: nightly job comparing internal records with payment gateway</pre>
+</div>
+
+<div class="concept-section">
+<h2>Notification System</h2>
+<p><strong>Key requirements:</strong> Multi-channel (email, SMS, push), high volume, retry, rate limiting, delivery tracking.</p>
+<pre>Trigger service → Kafka (notification-requests topic)
+  → Router consumer: reads preferences → routes to channel-specific topics
+  → Channel workers: email-worker, sms-worker, push-worker (separate consumer groups)
+  → Each worker: rate limit check (Redis token bucket) → send → update delivery status
+  → Failed sends → retry with exponential backoff → DLQ after max retries
+
+Rate limiting per user (Redis): 10 emails/hour, 5 SMS/hour
+Delivery tracking: events table (notif_id, channel, status, timestamp)</pre>
+</div>
+
+<div class="concept-section">
+<h2>URL Shortener</h2>
+<pre>POST /shorten → Base62 encode hash(url) → store (short, long, created, clicks) → return short URL
+GET /{code}  → Redis lookup → miss → DB lookup → 302 redirect
+            → async: increment click counter (Kafka or Redis incr)
+
+Base62 = [0-9a-zA-Z] → 62^7 = 3.5 trillion unique URLs
+Use 302 (not 301): 302 = no browser cache → server counts every click
+Cache hot URLs in Redis (95% hit rate for popular links)
+Expired URLs: TTL in Redis + scheduled DB cleanup</pre>
+</div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Payment: idempotency key + pessimistic lock + Outbox. Notification: Kafka routing → per-channel workers → Redis rate limiting → delivery tracking. URL shortener: Base62 encoding, 302 for analytics, Redis for hot URLs. Always discuss: failure modes, scale bottlenecks, consistency vs availability tradeoffs.
+</div>
+</div>
+<div id="dsa-patterns" class="page">
+<div class="page-header"><div class="page-tag">DSA</div><h1>High-ROI Patterns</h1><p class="subtitle">The patterns that appear in 80% of backend DSA interviews. No competitive programming nonsense.</p></div>
+
+<div class="concept-section">
+<h2>Sliding Window</h2>
+<pre><span class="comment">// Fixed-size window: max sum of k consecutive elements</span>
+<span class="kw">int</span> maxSumWindow(<span class="kw">int</span>[] arr, <span class="kw">int</span> k) {
+    <span class="kw">int</span> windowSum = 0, maxSum = 0;
+    <span class="kw">for</span> (<span class="kw">int</span> i = 0; i < k; i++) windowSum += arr[i];
+    maxSum = windowSum;
+    <span class="kw">for</span> (<span class="kw">int</span> i = k; i < arr.length; i++) {
+        windowSum += arr[i] - arr[i - k]; <span class="comment">// slide: add new, remove old</span>
+        maxSum = Math.<span class="method">max</span>(maxSum, windowSum);
+    }
+    <span class="kw">return</span> maxSum;
+}
+
+<span class="comment">// Variable-size window: longest substring without repeating chars</span>
+<span class="kw">int</span> lengthOfLongestSubstring(String s) {
+    Map&lt;Character, Integer&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+    <span class="kw">int</span> max = 0, left = 0;
+    <span class="kw">for</span> (<span class="kw">int</span> right = 0; right < s.<span class="method">length</span>(); right++) {
+        <span class="kw">char</span> c = s.<span class="method">charAt</span>(right);
+        <span class="kw">if</span> (map.<span class="method">containsKey</span>(c)) left = Math.<span class="method">max</span>(left, map.<span class="method">get</span>(c) + 1);
+        map.<span class="method">put</span>(c, right);
+        max = Math.<span class="method">max</span>(max, right - left + 1);
+    }
+    <span class="kw">return</span> max;
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>HashMap for Frequency / Lookup</h2>
+<pre><span class="comment">// Group anagrams: sort each word → use as key</span>
+List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] words) {
+    Map&lt;String, List&lt;String&gt;&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+    <span class="kw">for</span> (String w : words) {
+        <span class="kw">char</span>[] chars = w.<span class="method">toCharArray</span>(); Arrays.<span class="method">sort</span>(chars);
+        String key = <span class="kw">new</span> String(chars);
+        map.<span class="method">computeIfAbsent</span>(key, k -> <span class="kw">new</span> ArrayList&lt;&gt;()).<span class="method">add</span>(w);
+    }
+    <span class="kw">return new</span> ArrayList&lt;&gt;(map.<span class="method">values</span>());
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>Min-Heap for Top-K</h2>
+<pre><span class="comment">// Top-K frequent elements — O(n log k)</span>
+<span class="comment">// Rule: if you see "top K" or "K largest/smallest" → think heap</span>
+List&lt;Integer&gt; topKFrequent(<span class="kw">int</span>[] nums, <span class="kw">int</span> k) {
+    Map&lt;Integer, Integer&gt; freq = <span class="kw">new</span> HashMap&lt;&gt;();
+    <span class="kw">for</span> (<span class="kw">int</span> n : nums) freq.<span class="method">merge</span>(n, 1, Integer::sum);
+    
+    PriorityQueue&lt;Map.Entry&lt;Integer,Integer&gt;&gt; minHeap = 
+        <span class="kw">new</span> PriorityQueue&lt;&gt;(Comparator.<span class="method">comparingInt</span>(Map.Entry::getValue));
+    <span class="kw">for</span> (<span class="kw">var</span> entry : freq.<span class="method">entrySet</span>()) {
+        minHeap.<span class="method">offer</span>(entry);
+        <span class="kw">if</span> (minHeap.<span class="method">size</span>() > k) minHeap.<span class="method">poll</span>(); <span class="comment">// evict lowest freq</span>
+    }
+    <span class="kw">return</span> minHeap.<span class="method">stream</span>().<span class="method">map</span>(Map.Entry::getKey).<span class="method">toList</span>();
+}</pre>
+</div>
+
+<div class="concept-section">
+<h2>Binary Search on Answer Space</h2>
+<pre><span class="comment">// Template: "minimum X such that condition is met"</span>
+<span class="kw">int</span> left = minPossible, right = maxPossible;
+<span class="kw">while</span> (left < right) {
+    <span class="kw">int</span> mid = left + (right - left) / 2;
+    <span class="kw">if</span> (<span class="method">canAchieve</span>(mid)) right = mid;    <span class="comment">// mid works, try smaller</span>
+    <span class="kw">else</span>             left = mid + 1;   <span class="comment">// mid too small, go higher</span>
+}
+<span class="kw">return</span> left; <span class="comment">// minimum valid answer</span></pre>
+</div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Sliding window: fixed (add new, remove old) or variable (expand right, shrink left on violation). HashMap: frequency counting, grouping, O(1) lookup. Min-heap size K: keep K largest by evicting smallest — O(n log k). Binary search on answer: when "minimum valid X" has monotonic feasibility property.
+</div>
+</div>
+<div id="ai-core" class="page">
+<div class="page-header"><div class="page-tag">AI Engineering</div><h1>LLM & RAG</h1><p class="subtitle">How LLMs work, RAG pipeline, embeddings, vector DBs, and prompt engineering for backend APIs.</p></div>
+
+<div class="concept-section">
+<h2>LLM Mental Model for Engineers</h2>
+<p>An LLM is a next-token predictor. It takes a sequence of tokens (words/subwords) and predicts the most likely continuation. Temperature controls randomness: 0 = deterministic (always picks most likely), 1 = creative (samples from distribution).</p>
+<table><thead><tr><th>Concept</th><th>Practical Meaning</th></tr></thead>
+<tbody>
+<tr><td>Context window</td><td>How much text the model can "see" at once. 128K tokens ≈ 90K words. Everything outside this is forgotten.</td></tr>
+<tr><td>Temperature</td><td>0.0 for code/structured output. 0.7–1.0 for creative writing. Set 0 for production APIs returning JSON.</td></tr>
+<tr><td>Tokens</td><td>~0.75 words. "Hello" = 1 token. "Microservices" = 2 tokens. Pricing and limits are in tokens.</td></tr>
+<tr><td>System prompt</td><td>Instructions that frame the model's behavior. Set role, output format, constraints here.</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>RAG Pipeline</h2>
+<p>RAG (Retrieval Augmented Generation) solves the knowledge cutoff and hallucination problem: instead of the LLM relying on training data, you retrieve relevant documents and inject them into the prompt.</p>
+<pre>INDEXING (offline):
+  documents → chunk (500–1000 tokens, 200 overlap) 
+  → embed each chunk (embedding model)
+  → store (vector + metadata) in vector DB (Pinecone, Weaviate, pgvector)
+
+QUERY (online):
+  user question → embed question
+  → similarity search in vector DB (cosine similarity, top-K)
+  → inject retrieved chunks into prompt
+  → LLM generates answer grounded in retrieved context</pre>
+<div class="callout callout"><p><strong>Chunk size guidance:</strong> Too small (100 tokens) = loses context, too large (2000 tokens) = dilutes relevance. 500–800 tokens with 200-token overlap works for most documents. Overlap prevents answers that span chunk boundaries from being missed.</p></div>
+</div>
+
+<div class="concept-section">
+<h2>Prompt Engineering for Backend APIs</h2>
+<pre><span class="comment">// System prompt for structured JSON output</span>
+String systemPrompt = """
+    You are a log analysis assistant. Analyze the provided logs and return ONLY a valid JSON object.
+    No explanation, no markdown, no preamble.
+    Response format: {"severity": "HIGH|MEDIUM|LOW", "rootCause": "...", "suggestedFix": "..."}
+    """;
+
+<span class="comment">// Always set temperature=0 for structured output</span>
+ChatRequest request = ChatRequest.builder()
+    .model(<span class="str">"gpt-4"</span>)
+    .temperature(0.0)
+    .messages(List.of(
+        Message.system(systemPrompt),
+        Message.user(<span class="str">"Analyze these logs: "</span> + logContent)
+    ))
+    .build();</pre>
+</div>
+
+<h2>Interview Questions</h2>
+<div id="qa-ai"></div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> LLM = next-token predictor. Temperature 0 for deterministic/structured output. RAG: chunk → embed → store → retrieve on query → inject context → generate. Chunk at 500–800 tokens with 200-token overlap. System prompt sets role + output format. pgvector = vector search in Postgres, good for existing infra.
+</div>
+</div>
+<div id="ai-spring" class="page">
+<div class="page-header"><div class="page-tag">AI Engineering</div><h1>Spring AI & Patterns</h1><p class="subtitle">Spring AI quickstart, production patterns, log analyzer, incident RCA assistant.</p></div>
+
+<div class="concept-section">
+<h2>Spring AI Quickstart</h2>
+<pre><span class="comment">&lt;!-- pom.xml --&gt;</span>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-openai-spring-boot-starter&lt;/artifactId&gt;
+&lt;/dependency&gt;
+
+<span class="comment"># application.properties</span>
+spring.ai.openai.api-key=${OPENAI_API_KEY}
+spring.ai.openai.chat.options.model=gpt-4o
+spring.ai.openai.chat.options.temperature=0.7</pre>
+<pre><span class="comment">// Simple chat</span>
+<span class="kw">@Autowired</span> <span class="type">ChatClient</span>.Builder builder;
+
+<span class="type">ChatClient</span> chatClient = builder.<span class="method">build</span>();
+String response = chatClient.<span class="method">prompt</span>()
+    .<span class="method">system</span>(<span class="str">"You are a Java code reviewer"</span>)
+    .<span class="method">user</span>(<span class="str">"Review this method: "</span> + code)
+    .<span class="method">call</span>()
+    .<span class="method">content</span>();</pre>
+</div>
+
+<div class="concept-section">
+<h2>Production AI Patterns</h2>
+<table><thead><tr><th>Pattern</th><th>Use Case</th><th>Key Design</th></tr></thead>
+<tbody>
+<tr><td>Log Analyzer</td><td>Auto-triage incidents from application logs</td><td>System prompt with severity taxonomy. temperature=0. Return structured JSON.</td></tr>
+<tr><td>Incident RCA</td><td>Draft root cause from metrics + logs + events</td><td>Multi-source context injection. Few-shot examples of good RCAs.</td></tr>
+<tr><td>Intelligent Search</td><td>Semantic search over docs/tickets</td><td>RAG pipeline. pgvector for existing Postgres infra.</td></tr>
+<tr><td>Code Review Assistant</td><td>Review PRs for patterns, security, standards</td><td>Prompt with team conventions. Few-shot good/bad examples.</td></tr>
+</tbody></table>
+</div>
+
+<div class="concept-section">
+<h2>AI API Best Practices</h2>
+<pre><span class="comment">// Always add timeout + retry for LLM calls</span>
+<span class="kw">@Retryable</span>(maxAttempts = 3, backoff = <span class="kw">@Backoff</span>(delay = 1000, multiplier = 2))
+<span class="kw">public</span> <span class="type">AnalysisResult</span> <span class="method">analyzeLog</span>(String logContent) { ... }
+
+<span class="comment">// Cost control: token limits</span>
+chatClient.<span class="method">prompt</span>()
+    .<span class="method">options</span>(<span class="type">OpenAiChatOptions</span>.builder().<span class="method">withMaxTokens</span>(500).build())
+    ...
+
+<span class="comment">// Fallback for LLM failure</span>
+<span class="kw">try</span> { <span class="kw">return</span> <span class="method">callLLM</span>(input); }
+<span class="kw">catch</span> (<span class="type">Exception</span> e) { <span class="kw">return</span> <span class="type">AnalysisResult</span>.<span class="method">fallback</span>(<span class="str">"Auto-analysis unavailable"</span>); }</pre>
+</div>
+
+<div class="revision-strip">
+<strong>2-Min Revision:</strong> Spring AI: ChatClient for simple calls, EmbeddingClient for RAG. Structured output: temperature=0, JSON in system prompt, parse response. Always: timeout, retry with backoff, fallback response. Token limits for cost control. Log analyzer pattern: system prompt defines output schema, user prompt sends log content.
+</div>
+</div>
+<div id="interview-bank" class="page">
+<div class="page-header"><div class="page-tag">Interview</div><h1>Full Question Bank</h1><p class="subtitle">80+ senior-level questions with model answers. Filter by topic.</p></div>
+<div class="topic-nav">
+  <button class="topic-btn active" onclick="filterBank('all')">All</button>
+  <button class="topic-btn" onclick="filterBank('java')">Java</button>
+  <button class="topic-btn" onclick="filterBank('threads')">Threads</button>
+  <button class="topic-btn" onclick="filterBank('spring')">Spring</button>
+  <button class="topic-btn" onclick="filterBank('jvm')">JVM</button>
+  <button class="topic-btn" onclick="filterBank('kafka')">Kafka</button>
+  <button class="topic-btn" onclick="filterBank('db')">Database</button>
+  <button class="topic-btn" onclick="filterBank('design')">Design</button>
+  <button class="topic-btn" onclick="filterBank('ai')">AI</button>
+</div>
+<div id="bank-container"></div>
+</div>
+</main>
+</div>
+<script>
+// ==================== NAVIGATION ====================
+function show(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById(id);
+  if (page) page.classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ==================== Q&A ACCORDION ====================
+function makeQA(items, containerId) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = items.map((q, i) => `
+    <div class="q-block" id="qb-${containerId}-${i}">
+      <div class="q-question" onclick="toggleQ(this)">
+        <span class="q-num">Q${i+1}</span>
+        <span style="flex:1">${q.q}</span>
+        <span class="q-chevron">›</span>
+      </div>
+      <div class="q-answer">
+        <p>${q.a}</p>
+        ${q.follow ? `<p><strong style="color:var(--accent)">Follow-up:</strong> ${q.follow}</p>` : ''}
+      </div>
+    </div>`).join('');
+}
+function toggleQ(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+// ==================== CONFIDENCE TRACKER ====================
+function makeTracker(items, containerId) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const labels = ['Understand','Can Explain','Interview Ready','Need Revision'];
+  c.innerHTML = items.map(item => `
+    <div class="confidence-row">
+      <span class="conf-label">${item}</span>
+      <div class="conf-checks">
+        ${labels.map(l => `<span class="conf-check" onclick="this.classList.toggle('checked')">${l}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ==================== INTERVIEW BANK FILTER ====================
+const allQuestions = [
+  // JAVA
+  {cat:'java',q:'Explain HashMap internals. What happens during put()?',a:'HashMap uses an array of buckets. The key\'s hashCode() is spread using XOR with upper bits, then index = hash & (capacity-1). On put: empty bucket → insert Node; occupied → check equals() on each node → update if match, append if no match. Java 8 treeifies buckets with 8+ nodes into red-black trees for O(log n) lookup.',follow:'What\'s the default load factor and why 0.75?'},
+  {cat:'java',q:'What is the equals/hashCode contract and why does breaking it break HashMap?',a:'If a.equals(b) then a.hashCode() must equal b.hashCode(). HashMap uses hashCode to find the bucket, then equals to find the exact key. If two equal objects have different hashCodes, they land in different buckets — get() will never find the key that was put() with a different instance, causing silent data loss.',follow:'What happens if two objects have the same hashCode but are not equal?'},
+  {cat:'java',q:'ConcurrentHashMap vs synchronized HashMap — what\'s the difference?',a:'Collections.synchronizedMap wraps every operation in a single lock — one thread at a time across all operations. ConcurrentHashMap uses CAS + synchronized only on individual bucket heads (Java 8) — multiple threads can write to different buckets simultaneously. Read operations are lock-free in ConcurrentHashMap. Under contention, ConcurrentHashMap is dramatically faster.',follow:'What\'s the difference between CHM.get() and CHM.containsKey() + get()?'},
+  {cat:'java',q:'What is CopyOnWriteArrayList and when should you use it?',a:'On every write (add/set/remove), it creates a complete copy of the underlying array, applies the change, and swaps the reference. Reads are completely lock-free. Use it for read-heavy, rarely-written collections like event listener lists, observer registries, or feature flag lists. Never use it for write-heavy workloads — each write is O(n).',follow:'Why would you use it over a synchronized list?'},
+  {cat:'java',q:'Explain lazy evaluation in Java Streams with a production example.',a:'Stream intermediate operations (filter, map, flatMap) don\'t execute until a terminal operation triggers the pipeline. Each element flows through the entire pipeline before the next element starts — no intermediate collections. This means you can chain complex transformations with no extra memory. Practical: filter 1M records → map → findFirst() might only process a handful of elements.',follow:'What is the difference between sequential and parallel streams?'},
+  {cat:'java',q:'When does flatMap outperform map in streams?',a:'Use flatMap when each element produces a stream of results (1:many). Example: List<Order> where each Order has List<Item> — map gives Stream<List<Item>> (nested), flatMap gives Stream<Item> (flat). In practice: flatMap is the right tool whenever you see yourself doing .stream() inside a map call.',follow:'What\'s the parallel equivalent consideration with flatMap?'},
+  {cat:'java',q:'What are Java records and when should you use them?',a:'Records are immutable data carriers. The compiler auto-generates constructor, getters (accessor methods, not getX()), equals, hashCode, and toString. Perfect for DTOs, API response objects, value objects, and configuration data. They signal intent: this is just data, no behavior. Use them everywhere you\'d otherwise write a boilerplate POJO.',follow:'Can you add methods to a record? Can records extend classes?'},
+  // THREADS
+  {cat:'threads',q:'What is the difference between visibility and atomicity?',a:'Visibility: a write by Thread A may not be seen by Thread B due to CPU caches and instruction reordering. volatile guarantees visibility. Atomicity: a compound operation (read-modify-write like count++) appears non-atomic — another thread can interleave between the read and write. volatile does NOT provide atomicity. Use AtomicInteger or synchronization for atomic compound operations.',follow:'Give an example where volatile is sufficient and one where it\'s not.'},
+  {cat:'threads',q:'How does synchronized work? What is a monitor/intrinsic lock?',a:'Every Java object has an associated monitor (intrinsic lock). synchronized(obj) acquires obj\'s monitor before the block executes and releases it on exit (even on exception). It\'s reentrant — a thread already holding a lock can re-acquire it. Synchronized on an instance method locks this; on a static method, it locks the Class object. The JVM guarantees mutual exclusion.',follow:'What is the difference between synchronized method and synchronized block?'},
+  {cat:'threads',q:'Describe a deadlock scenario and how you would prevent it.',a:'Thread A holds lock on accountA, waits for accountB. Thread B holds accountB, waits for accountA — both wait forever. Prevention strategies: 1) Always acquire locks in the same global order (order by account ID), 2) Use tryLock with timeout — back off and retry if can\'t acquire second lock, 3) Use a single lock for related objects, 4) Avoid holding locks while doing I/O or calling external services.',follow:'How do you detect a deadlock in production?'},
+  {cat:'threads',q:'What is the difference between wait() and sleep()?',a:'Thread.sleep() pauses the current thread for a duration without releasing any held locks. Object.wait() releases the monitor lock of the object and suspends the thread until notify()/notifyAll() is called — must be called inside a synchronized block. sleep() is for timing delays; wait() is for inter-thread communication and coordination patterns.',follow:'Why must wait() be called in a while loop, not an if statement?'},
+  {cat:'threads',q:'Explain CompletableFuture.thenApply vs thenCompose.',a:'thenApply is synchronous transformation — it takes the result and returns a value (like Stream.map). The function runs on the same thread or a thread pool thread. thenCompose takes the result and returns a new CompletableFuture — it\'s for chaining async operations (like Stream.flatMap). Using thenApply when the function returns CF gives you CF<CF<T>> which is wrong; use thenCompose to flatten.',follow:'On which thread does thenApply run vs thenApplyAsync?'},
+  {cat:'threads',q:'What is thread pool starvation and how do you prevent it?',a:'Starvation occurs when all threads are blocked waiting for work submitted to the same pool. Example: 5-thread pool, all threads submit new tasks then call get() — the submitted tasks can never start because all pool threads are waiting. Prevention: separate executors for parent and child tasks; avoid blocking calls inside pool tasks; use CompletableFuture chaining instead of blocking get().',follow:'How do you size a thread pool correctly?'},
+  // SPRING
+  {cat:'spring',q:'Why does @Transactional not work when called from within the same class?',a:'@Transactional uses Spring AOP — a proxy wraps your bean. External callers call the proxy, which opens/commits/rolls back the transaction. When you call a method on this directly, you\'re calling the real object, not the proxy — Spring never intercepts it. Fixes: 1) Move the method to a separate bean, 2) Inject self with @Autowired @Lazy, 3) AopContext.currentProxy() (fragile).',follow:'Does this also affect @Async and @Cacheable?'},
+  {cat:'spring',q:'Explain @Transactional propagation REQUIRED vs REQUIRES_NEW.',a:'REQUIRED (default): join an existing transaction if one exists; create a new one if none. One commit/rollback covers everything. REQUIRES_NEW: always start a new, independent transaction. The current transaction is suspended. Use REQUIRES_NEW for audit logging, metrics recording, or any write that must commit regardless of the outer transaction outcome.',follow:'What happens to the outer transaction if the inner REQUIRES_NEW throws?'},
+  {cat:'spring',q:'When does @Transactional NOT roll back by default?',a:'Only RuntimeException and Error trigger rollback by default. Checked exceptions (IOException, SQLException) do NOT cause rollback — the transaction commits even if you throw them. Also: if you catch the exception inside the @Transactional method and swallow it, Spring sees no exception and commits. Fix: use rollbackFor=Exception.class or re-throw.',follow:'How would you configure selective rollback for specific exceptions?'},
+  {cat:'spring',q:'How does Spring manage bean lifecycle? When are AOP proxies created?',a:'Order: instantiate → inject properties → aware callbacks → @PostConstruct → InitializingBean.afterPropertiesSet → custom init. AOP proxy wraps the bean AFTER init callbacks, before the bean is stored in the context. This means injected references are proxies. Consequence: during @PostConstruct, the proxy might not exist yet — calling @Transactional methods from @PostConstruct can have issues.',follow:'What\'s the difference between @PostConstruct and InitializingBean?'},
+  {cat:'spring',q:'Explain the N+1 problem in JPA and how to solve it.',a:'N+1: fetch N parent entities, then JPA fires one extra SELECT per parent for lazy associations = N+1 total queries. For 1000 orders with lazy items: 1001 queries. Solutions: 1) JOIN FETCH in JPQL query, 2) @EntityGraph on repository method to specify eager loading per query, 3) @BatchSize on the collection — reduces to N/batchSize queries. Detect with hibernate.show_sql=true or APM slow query monitoring.',follow:'When would you use @EntityGraph over JOIN FETCH?'},
+  // JVM
+  {cat:'jvm',q:'What is the difference between heap and stack in JVM?',a:'Heap is shared across all threads — stores all objects and arrays. Stack is per-thread — stores stack frames (local variables, operand stack, frame data). Each method call creates a frame; frame popped on return. Stack overflow = too-deep recursion. Heap OOM = too many/too-large objects. Objects on heap are GC\'d; stack values are freed automatically when frame is popped.',follow:'Where are static variables stored?'},
+  {cat:'jvm',q:'What is Metaspace and what causes Metaspace OOM?',a:'Metaspace (Java 8+, replaced PermGen) stores class metadata — class structures, method bytecode, constant pool. It grows dynamically with no fixed max by default. Metaspace OOM is almost always a class loading leak: frameworks using CGLIB (Spring AOP), Hibernate proxies, dynamic code generation, reflection-heavy code creating classes at runtime. Fix: set -XX:MaxMetaspaceSize and investigate with heap dump.',follow:'How does Java 8 Metaspace differ from Java 7 PermGen?'},
+  {cat:'jvm',q:'Explain G1GC collection cycles.',a:'G1 divides heap into equal-size regions. Young GC: stop-the-world, fast, collects Eden + Survivor regions — surviving objects promoted or aged. Mixed GC: triggered when Old gen reaches IHOP threshold (default 45%) — collects all Young regions + some Old regions incrementally. Full GC: emergency, fully stop-the-world, happens when G1 can\'t keep up. Full GC = performance crisis. Alert when Full GC occurs.',follow:'What is the purpose of -XX:MaxGCPauseMillis?'},
+  // KAFKA
+  {cat:'kafka',q:'How does Kafka guarantee ordering?',a:'Kafka guarantees ordering only within a single partition. Messages with the same key are always routed to the same partition (via hash partitioning), so all events for a given entity (order, user) arrive in order to consumers. Cross-partition ordering is not guaranteed. If you need total ordering, use a single partition — but that sacrifices parallelism.',follow:'What happens to ordering when you increase partitions?'},
+  {cat:'kafka',q:'What is exactly-once in Kafka and is it truly achievable?',a:'Kafka supports exactly-once at the broker level with idempotent producers + transactions. But exactly-once end-to-end (including your consumer\'s DB write) requires the consumer to also be idempotent. In practice: use idempotent producers (enable.idempotence=true), manual offset commits after successful processing, and idempotent consumer logic (check event ID before processing). "Exactly-once" is really "at-least-once + idempotent consumer."',follow:'What is the difference between idempotent producer and transactional producer?'},
+  {cat:'kafka',q:'When would you use a Dead Letter Queue?',a:'DLQ for messages you cannot process successfully after retries. Two scenarios: 1) Poison messages — malformed, wrong schema, parse errors — should go to DLQ immediately, no retry. 2) Transient failures — network, DB timeout — retry with backoff, DLQ only after max retries. DLQ allows human inspection + replay. Never let a bad message block the partition — it halts all downstream processing.',follow:'How would you design a DLQ replay mechanism?'},
+  {cat:'kafka',q:'Explain the Outbox pattern and why it solves dual-write.',a:'Dual-write: save to DB and publish to Kafka — if crash between them, you get inconsistency. Outbox: write event to an outbox table in the same DB transaction as the business entity. A separate process (or CDC tool like Debezium) reads the outbox and publishes to Kafka. Since both writes are in one DB transaction, they\'re atomic. The outbox publisher handles Kafka publish failures with retries.',follow:'What is CDC and how does Debezium implement the outbox pattern?'},
+  // DATABASE
+  {cat:'db',q:'What is a dirty read, non-repeatable read, and phantom read?',a:'Dirty read: T1 reads data written by T2 before T2 commits — if T2 rolls back, T1 has stale data. Non-repeatable read: T1 reads a row, T2 updates and commits that row, T1 reads again and gets different data. Phantom read: T1 queries a range, T2 inserts a row matching that range and commits, T1 re-queries and sees a new row. Oracle defaults to READ COMMITTED, preventing dirty reads.',follow:'Which isolation level prevents all three?'},
+  {cat:'db',q:'Why might a query ignore an index?',a:'Index suppression causes: 1) Function on indexed column (WHERE UPPER(name) = \'X\'  — function-based index needed), 2) Implicit type conversion (WHERE user_id = \'123\' on INT column), 3) Low selectivity (WHERE status = \'ACTIVE\' returns 80% of rows — full scan cheaper), 4) Leading wildcard (LIKE \'%smith\' — can\'t use B-tree), 5) OR with non-indexed column. Always check EXPLAIN PLAN.',follow:'How would you fix a query that\'s ignoring an index on a function?'},
+  {cat:'db',q:'Optimistic vs pessimistic locking — when to use which?',a:'Optimistic (@Version in JPA): no locking on read. On update, checks the version column — throws OptimisticLockException if it changed. Use for low-conflict scenarios: user profile updates, product catalog. Pessimistic (SELECT FOR UPDATE): locks the row on read. Other transactions block until lock is released. Use for high-conflict: inventory decrement, seat booking, any scenario where conflict is likely and retrying is expensive.',follow:'How would you handle OptimisticLockException in production?'},
+  // SYSTEM DESIGN
+  {cat:'design',q:'Design a rate limiter for an API.',a:'Token bucket algorithm: each user gets a bucket of N tokens, refilled at R tokens/second. Each request consumes one token. Redis implementation: INCR key:userId with TTL = window. For sliding window: sorted set in Redis with timestamps as scores, count entries in last window. Key decisions: per-user vs per-IP vs per-API-key, distributed vs local, hard reject (429) vs queue, what to do on Redis failure (fail open or fail closed).',follow:'How would you handle rate limiting across multiple API gateway nodes?'},
+  {cat:'design',q:'How would you design a distributed cache invalidation strategy?',a:'Options: 1) TTL-based expiry — simple, eventual consistency, stale data up to TTL. 2) Write-through — update cache on every write — strong consistency but every write pays cache cost. 3) Event-driven invalidation — publish invalidation event to Kafka/Redis pub-sub on write — async, eventual. 4) Cache-aside with short TTL — accept some staleness. Key question: how stale is acceptable? For pricing: max 30 seconds. For user profile: max 5 minutes.',follow:'How do you prevent cache stampede when a popular key expires?'},
+  {cat:'design',q:'Walk me through designing an order management system.',a:'Key components: Order service (create, update, query), Inventory service (reserve, release), Payment service (charge, refund), Notification service (async). Flow: client → API gateway → Order service (validates, creates order in PENDING state, publishes to Kafka) → Saga: Inventory reserve → Payment charge → Order CONFIRMED. Failures: compensation transactions (release inventory, refund). Each service has its own DB. Use Outbox pattern for Kafka reliability. Design idempotent APIs (idempotency key in header).',follow:'How would you handle the case where payment succeeds but the order confirmation fails?'},
+  // AI
+  {cat:'ai',q:'What is RAG and why does it reduce hallucination?',a:'RAG (Retrieval Augmented Generation) retrieves relevant documents from a vector database and injects them into the LLM prompt as context. The model answers based on the provided context, not just training data. This reduces hallucination because the model has actual source material to reference, and you can instruct it to only answer from the context. It also solves knowledge cutoff — your vector DB has current information.',follow:'What are the failure modes of RAG?'},
+  {cat:'ai',q:'How would you build a log analysis feature using an LLM?',a:'System prompt defines the output schema and role: "You are a log analysis expert. Analyze the logs and return ONLY valid JSON: {severity, rootCause, suggestedFix, affectedServices}". User prompt sends the log chunk. Key: temperature=0 for deterministic JSON output, maxTokens limit for cost control, retry with backoff for API failures, fallback response on failure. For large logs: chunk and summarize, then analyze summary. Cache results by log hash to avoid re-analysis.',follow:'How would you handle logs larger than the context window?'}
+];
+
+function filterBank(cat) {
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const filtered = cat === 'all' ? allQuestions : allQuestions.filter(q => q.cat === cat);
+  const c = document.getElementById('bank-container');
+  c.innerHTML = filtered.map((q, i) => `
+    <div class="q-block">
+      <div class="q-question" onclick="toggleQ(this)">
+        <span class="q-num"><span class="tag tag-${getTagColor(q.cat)}">${q.cat.toUpperCase()}</span></span>
+        <span style="flex:1;margin-left:8px">${q.q}</span>
+        <span class="q-chevron">›</span>
+      </div>
+      <div class="q-answer">
+        <p>${q.a}</p>
+        ${q.follow ? `<p><strong style="color:var(--accent)">Follow-up:</strong> ${q.follow}</p>` : ''}
+      </div>
+    </div>`).join('');
+}
+function getTagColor(cat) {
+  const map = {java:'blue',threads:'purple',spring:'green',jvm:'amber',kafka:'red',db:'blue',design:'green',ai:'purple'};
+  return map[cat] || 'blue';
+}
+
+// ==================== SECTION Q&As ====================
+const sectionQs = {
+  'qa-collections': [
+    {q:'How does HashMap handle hash collisions?',a:'Two keys mapping to same bucket index form a linked list (Java 7) or red-black tree at 8+ nodes (Java 8). For lookup, Java checks hashCode first (fast), then equals() to find the exact match in the chain.',follow:'Why does Java treeify at 8 nodes specifically?'},
+    {q:'Why is ConcurrentHashMap preferred over Hashtable?',a:'Hashtable puts a single lock on the entire map — one thread at a time for everything. ConcurrentHashMap (Java 8) uses CAS for puts and only synchronizes individual bucket heads. Reads are completely lock-free. Under concurrent load, Hashtable is a serialization bottleneck; CHM scales with thread count.',follow:'Is ConcurrentHashMap fully consistent? Can you get stale reads?'},
+    {q:'When would you use LinkedHashMap?',a:'LinkedHashMap maintains insertion order (default) or access order (new LinkedHashMap(cap, loadFactor, true)). Access-order mode makes it the perfect LRU cache — override removeEldestEntry() to evict when over capacity.',follow:'Show me how you\'d implement a simple LRU cache with LinkedHashMap.'}
+  ],
+  'qa-streams': [
+    {q:'Explain the difference between map and flatMap in streams.',a:'map transforms each element 1:1 and returns a Stream<R>. flatMap transforms each element into a Stream<R> and flattens all those streams into one. Use flatMap whenever each element produces multiple results: list of lists, optional chains, file lines.',follow:'What does flatMap do with an empty stream from one element?'},
+    {q:'What are the common stream terminal operations?',a:'collect (to list, map, groupingBy, partitioningBy), forEach, reduce, count, min, max, findFirst, findAny, anyMatch, allMatch, noneMatch. Reduction operations fold the stream into a single value. Short-circuiting terminals (findFirst, anyMatch) stop processing once the condition is met.',follow:'What is the difference between findFirst() and findAny()?'},
+    {q:'When should you NOT use Optional?',a:'Never use Optional as a method parameter — callers can pass null anyway, defeating the purpose. Never use as a field — it\'s not Serializable and adds overhead. Never use Optional.get() without isPresent() — same as null dereference. Optional is specifically designed as a return type to signal potential absence.',follow:'What method do you use to get the value or throw a custom exception?'}
+  ],
+  'qa-oop': [
+    {q:'What is the Liskov Substitution Principle and give a real violation example?',a:'A subtype must be substitutable for its base type without breaking correctness. Classic violation: Square extends Rectangle. Square overrides setWidth to also set height. Code expecting Rectangle (width and height independent) breaks when given a Square. The "is-a" relationship in business domain doesn\'t always map to inheritance.',follow:'How would you redesign Square/Rectangle to avoid this violation?'},
+    {q:'Explain Dependency Inversion with a Spring example.',a:'High-level modules should depend on abstractions, not concretions. Bad: OrderService directly depends on OracleOrderRepository. Good: OrderService depends on OrderRepository interface, OracleOrderRepository implements it. Spring injects the concrete implementation. This makes OrderService testable (mock the interface), portable (swap Oracle for Postgres by providing a new impl), and decoupled.',follow:'Does DIP mean all classes must have interfaces?'}
+  ],
+  'qa-modern': [
+    {q:'What is the advantage of sealed classes over enums for modeling states?',a:'Sealed classes can carry data per variant — each subtype can have different fields. Enums can only carry common fields. Example: PaymentResult can be Success(txnId, amount) or Declined(reason, errorCode) or Error(exception) — each with different relevant data. With sealed + records + switch, you get exhaustive pattern matching with type-safe data access.',follow:'How does the compiler enforce exhaustiveness in switch on sealed types?'},
+    {q:'How do records interact with Jackson serialization?',a:'Jackson can deserialize records using the canonical constructor. Add jackson-databind 2.12+ and the JavaTimeModule if needed. Jackson infers parameter names for deserialization. If names differ, use @JsonProperty on the record component. Records work well as API request/response models — immutable by nature.',follow:'Can you add custom Jackson annotations to a record?'}
+  ],
+  'qa-threads': [
+    {q:'What is the volatile keyword and what does it guarantee?',a:'volatile guarantees visibility — writes to a volatile variable are immediately flushed to main memory, reads always read from main memory. It also prevents instruction reordering around the volatile access. What it does NOT guarantee: atomicity. count++ on a volatile int is still not thread-safe because it\'s three operations. Use volatile for flags and single-writer/multi-reader patterns.',follow:'Describe a correct use case for volatile without needing synchronization.'},
+    {q:'How do you detect a deadlock in production?',a:'jstack <pid> on the JVM will print "Found one Java-level deadlock" and show the cycle. In a thread dump: look for multiple threads in BLOCKED state all waiting for locks that another blocked thread holds. Modern APM tools (Datadog, Dynatrace) can alert on thread dump patterns. Alert on: sustained high BLOCKED thread count, or requests timing out while threads are stuck.',follow:'Can you programmatically detect deadlocks in Java?'},
+    {q:'What is a livelock and how does it differ from deadlock?',a:'In deadlock, threads are frozen — each waiting for the other. In livelock, threads are actively running but keep undoing/redoing work and making no overall progress. Classic example: two polite people in a hallway both stepping aside in the same direction repeatedly. Usually happens in retry logic when both threads detect conflict and back off at the same time. Fix: introduce randomized backoff or task prioritization.',follow:'How would randomized backoff fix a livelock scenario?'}
+  ],
+  'qa-sync': [
+    {q:'When would you use ReentrantLock over synchronized?',a:'ReentrantLock adds: tryLock (non-blocking attempt), tryLock with timeout (deadlock prevention), lockInterruptibly (respond to thread interrupt), multiple Condition objects (more granular wait/notify), fairness policy (threads served in order). If you just need mutual exclusion without these features, synchronized is simpler and sufficient. ReentrantLock requires explicit unlock in finally.',follow:'What is a Condition object and when would you use multiple conditions?'},
+    {q:'Explain ReadWriteLock and its production use case.',a:'ReadWriteLock allows multiple concurrent readers but only one writer. Writers block all readers and other writers. In production: a pricing cache where 1000 requests/second read prices but the cache is refreshed every 5 minutes. 999 threads can read concurrently; the refresh takes the write lock for milliseconds. Using a single ReentrantLock would serialize all reads unnecessarily.',follow:'What is the downside of ReadWriteLock under high write contention?'}
+  ],
+  'qa-async': [
+    {q:'Why should you not use the common ForkJoinPool for blocking tasks?',a:'supplyAsync() without an executor uses ForkJoinPool.commonPool(). This pool is shared with parallel streams and other framework components. It has a fixed size (CPU cores - 1). Blocking tasks (HTTP calls, DB queries) tie up threads that can\'t execute other CPU work. Under load, the entire application slows or hangs because blocking tasks fill the shared pool. Always pass a custom executor sized for the blocking work.',follow:'What executor type would you use for blocking I/O-bound tasks?'},
+    {q:'How do you handle exceptions in CompletableFuture chains?',a:'exceptionally(fn): called when the stage completes exceptionally, returns a recovery value. handle(biFunction): called whether success or failure — receives (result, exception), returns new value. whenComplete: called for side effects (logging) on success or failure, doesn\'t change the result. Chain: if no exception handler, the exception propagates and wraps in CompletionException at join() or get().',follow:'What is the difference between exceptionally and handle in terms of when they execute?'}
+  ],
+  'qa-threadprod': [
+    {q:'What is CallerRunsPolicy and why is it preferred for production?',a:'CallerRunsPolicy is a ThreadPoolExecutor rejection handler triggered when the queue is full and all threads are busy. Instead of throwing or discarding, the caller\'s thread runs the task directly. This creates natural backpressure: the HTTP thread handling the request that tried to submit the task now executes it, slowing down new incoming requests. The system degrades gracefully instead of throwing exceptions or losing work.',follow:'When would CallerRunsPolicy be the WRONG choice?'},
+    {q:'How do you name threads in a pool for better thread dumps?',a:'Use a custom ThreadFactory: new ThreadFactoryBuilder().setNameFormat("order-worker-%d").build() (Guava) or implement ThreadFactory yourself. Named threads in dumps immediately tell you which component is stuck: "order-worker-3 BLOCKED" is far more actionable than "pool-1-thread-3 BLOCKED". Always name threads in production.',follow:'Can you set thread priority in a thread pool?'}
+  ],
+  'qa-jvm': [
+    {q:'What causes an OutOfMemoryError: Java heap space?',a:'Heap OOM: objects accumulate faster than GC can collect. Common causes: static caches growing unbounded (HashMap without eviction), large batch loads into memory (loading 10M rows at once), memory leaks (objects held by static references, ThreadLocal not removed in pools), sudden traffic spike creating objects faster than GC handles. Diagnose with heap dump + MAT.',follow:'How do you capture a heap dump without restarting the JVM?'},
+    {q:'Explain the difference between minor GC and major/full GC.',a:'Minor GC: collects Young generation (Eden + Survivor spaces). Fast (1–50ms typically), stop-the-world, happens frequently. Most objects die young — short-lived request objects, temp variables. Major/Full GC: collects Old generation and sometimes all generations. Much slower (seconds), fully stop-the-world in traditional collectors. G1GC replaces Full GC with incremental Mixed GC under normal conditions. Full GC in G1 is a last resort.',follow:'What JVM flag would you set to get a heap dump automatically on OOM?'}
+  ],
+  'qa-gc': [
+    {q:'What JVM flags do you always set in production Java services?',a:'-Xms equals -Xmx (avoid heap resize pauses), -XX:+UseG1GC (explicit, predictable pauses), -XX:MaxGCPauseMillis=200 (GC target), -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/dumps/ (auto heap dump on OOM), GC logging flags (PrintGCDetails, GCDateStamps), -XX:+ExitOnOutOfMemoryError (fail fast rather than limping). Also: -Djava.security.egd=/dev/urandom for faster SecureRandom.',follow:'When would you choose ZGC over G1GC?'},
+    {q:'What does InitiatingHeapOccupancyPercent control in G1GC?',a:'IHOP (default 45%) tells G1 to start the concurrent marking cycle when the Old generation reaches this percentage of the total heap. This prepares for Mixed GC — G1 figures out which Old regions have the most garbage. Too low: starts Mixed GC too early, wastes CPU on unnecessary work. Too high: Mixed GC starts too late, Old gen fills, Full GC triggered. Tune based on GC logs.',follow:'What metrics would you monitor to detect if IHOP needs adjustment?'}
+  ],
+  'qa-spring': [
+    {q:'What is the difference between @Component, @Service, @Repository, and @Controller?',a:'All four are specializations of @Component and trigger component scanning. @Service: business logic layer, no extra semantics. @Repository: data access layer, adds PersistenceExceptionTranslation (converts JDBC/JPA exceptions to Spring DataAccessException). @Controller: web MVC layer, enables @RequestMapping handling. The distinctions document intent and enable layer-specific processing.',follow:'Can you use @Component instead of @Repository and lose any functionality?'},
+    {q:'How does Spring\'s @Async work and what are its limitations?',a:'@Async wraps the method in a proxy that submits it to an executor (SimpleAsyncTaskExecutor by default — creates new thread per call). Same self-invocation problem as @Transactional. Return type must be void or CompletableFuture. Exceptions don\'t propagate to caller. Production: configure a ThreadPoolTaskExecutor, name threads, set bounded queue, handle CompletableFuture exceptions with exceptionally().',follow:'How do you propagate the request context (security, tracing) to @Async threads?'}
+  ],
+  'qa-tx': [
+    {q:'What is the default rollback behavior of @Transactional?',a:'Only RuntimeException (and its subclasses) and Error cause rollback. Checked exceptions DO NOT trigger rollback by default — the transaction commits even if you throw IOException, SQLException, etc. This is a common production bug: declare a method throws IOException, throw it on error, and silently commit partial data. Fix: @Transactional(rollbackFor=Exception.class) to roll back on any exception.',follow:'What is the noRollbackFor attribute used for?'},
+    {q:'Explain PROPAGATION_NESTED and when you would use it.',a:'NESTED creates a savepoint within the current transaction. If the nested portion throws, it rolls back to the savepoint — not the entire transaction. The outer transaction can continue. Use for optional operations within a larger transaction: a payment step that can fail without canceling the whole order flow. Requires JDBC savepoint support (not all DBs). In practice, REQUIRES_NEW is more commonly used when isolation is needed.',follow:'How does NESTED differ from REQUIRES_NEW in terms of transaction scope?'}
+  ],
+  'qa-data': [
+    {q:'When would you use JdbcTemplate over Spring Data JPA?',a:'JdbcTemplate is better for: complex queries hard to express in JPQL, bulk operations (batchUpdate), stored procedure calls, when you need exact control of SQL (Oracle-specific hints, parallel query), read-only analytical queries. JPA is better for: CRUD operations, entity relationships, audit fields, cache integration. In Oracle-heavy environments, JdbcTemplate with NamedParameterJdbcTemplate often produces more predictable, tunable SQL.',follow:'How do you map a JdbcTemplate result to a complex object graph?'},
+    {q:'What is the EntityGraph approach vs JOIN FETCH for solving N+1?',a:'JOIN FETCH in JPQL: explicit in the query, always applies. Limitation: can\'t use with pagination (COUNT query becomes incorrect). @EntityGraph on the repository method: applies eager loading per query, compatible with derived queries and method names, works with pagination. Best practice: use @EntityGraph for repository methods that you know will need associations, default to lazy loading everywhere else.',follow:'What is a Cartesian product problem and when does JOIN FETCH cause it?'}
+  ],
+  'qa-acid': [
+    {q:'What is connection pool exhaustion and how do you diagnose it?',a:'Pool exhaustion: all connections in the pool are in use; new requests block waiting for a connection until timeout. Causes: slow queries holding connections too long, connection leaks (not returning to pool), too many concurrent threads. Diagnosis: HikariCP metrics (hikaricp.connections.pending, hikaricp.connections.active), leak-detection-threshold warnings in logs. Fix: increase pool size, reduce query time, fix leaks, add circuit breaker.',follow:'What is the risk of making HikariCP pool size too large?'}
+  ],
+  'qa-indexing': [
+    {q:'How does an index improve query performance?',a:'B-tree index stores key values in sorted order with pointers to rows. Instead of scanning all rows (O(n)), the DB uses the index to navigate the tree to the range/value (O(log n)), then fetches only matching rows. For high-cardinality queries (customer_id = 12345 returning 5 of 10M rows), this is thousands of times faster. The tradeoff: indexes slow down writes (must update the tree on insert/update/delete).',follow:'What is a covering index and how does it further improve performance?'},
+    {q:'Explain Oracle EXPLAIN PLAN and what to look for.',a:'EXPLAIN PLAN shows how Oracle will execute a query before running it. Run: EXPLAIN PLAN FOR <query>; then SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY). Key indicators: TABLE ACCESS FULL on large tables = no index used, investigate. INDEX RANGE SCAN = using index efficiently. HASH JOIN vs NESTED LOOPS: hash join better for large tables, nested loops for small. High cardinality estimates vs actual rows = stale statistics, run DBMS_STATS.GATHER_TABLE_STATS.',follow:'When would a full table scan be BETTER than using an index?'}
+  ],
+  'qa-locking': [
+    {q:'How would you handle an OptimisticLockException in production?',a:'OptimisticLockException means another transaction updated the same entity between your read and write. Retry strategies: 1) Catch + retry N times with @Retryable(OptimisticLockException.class), 2) Re-read the latest version and reapply the change, 3) Show a conflict error to the user if it\'s a user-driven update. Never silently swallow it — the update was lost. For automated flows (batch), exponential backoff retry is standard.',follow:'What is the @Version field type and can it be something other than Long?'}
+  ],
+  'qa-kafka': [
+    {q:'How do you prevent message loss in a Kafka producer?',a:'Set acks=all: producer waits for all in-sync replicas to acknowledge. Set retries=Integer.MAX_VALUE and enable.idempotence=true: retries without duplicates. Set max.in.flight.requests.per.connection=5 (with idempotence, ordering maintained). Use a callback to handle send failures: producer.send(record, (metadata, exception) -> { if (exception != null) handle it }). Never fire-and-forget for critical events.',follow:'What is an in-sync replica (ISR) and what happens when they fall behind?'},
+    {q:'How do you monitor consumer health and detect lag?',a:'Consumer lag = log-end-offset minus current-offset = unprocessed messages. Monitor with kafka-consumer-groups.sh or JMX metrics (records-lag-max). Alert when lag exceeds a threshold (e.g., > 10000 = consumer group struggling). Lag growing steadily = consumer too slow. Lag spike then stable = transient slowdown. Lag on one partition = single consumer bottleneck or skewed partition. Zero lag for idle consumer = healthy.',follow:'What is consumer group rebalancing and how does it affect lag?'}
+  ],
+  'qa-kafka-patterns': [
+    {q:'Explain the CQRS pattern and how Kafka enables it.',a:'CQRS separates the write model (commands) from the read model (queries). The write service handles commands, publishes events. A projection service consumes events and builds read-optimized views (denormalized, cached). Kafka is the event log connecting them. Benefits: read and write models can scale independently, read models can be rebuilt from event log, multiple read models for different query patterns. Tradeoff: eventual consistency between write and read.',follow:'How do you rebuild a projection from scratch using Kafka?'}
+  ],
+  'qa-distributed': [
+    {q:'Why is 2PC (two-phase commit) considered problematic in distributed systems?',a:'2PC has a blocking problem: if the coordinator crashes after sending "prepare" but before "commit", participants are stuck holding locks indefinitely. It doesn\'t handle network partitions well. It requires all participants to be available. In microservices, it creates tight coupling between services. Saga pattern is the preferred alternative — uses local transactions + compensating actions instead of a distributed lock.',follow:'When would you still accept 2PC in a microservices architecture?'},
+    {q:'Design a circuit breaker configuration for a payment gateway integration.',a:'Resilience4j: slidingWindowSize=10, failureRateThreshold=50% (open after 5 failures in 10 calls), waitDurationInOpenState=30s, permittedCallsInHalfOpenState=2. Fallback: return a pending payment status and retry asynchronously. Metrics: alert on circuit opening. Separate circuit per environment (prod/sandbox). Don\'t share circuit with other services. Log circuit state transitions.',follow:'What is the difference between count-based and time-based sliding window in circuit breakers?'}
+  ],
+  'qa-ai': [
+    {q:'What is an embedding and how is it used in vector search?',a:'An embedding converts text to a high-dimensional vector (typically 768–1536 dimensions) that captures semantic meaning. Semantically similar texts have similar vectors (small cosine distance). In vector search: embed all documents → store in vector DB → embed query → find nearest document vectors. This enables semantic search: "payment failed" matches "transaction declined" even with no word overlap.',follow:'What embedding model would you use for production RAG?'},
+    {q:'What are the failure modes of a RAG pipeline?',a:'1) Poor retrieval: wrong chunks retrieved — fix: improve chunking, better embedding model, hybrid search (semantic + keyword). 2) Context window overflow: too many chunks injected — fix: relevance ranking, fewer but better chunks. 3) Hallucination despite context: model ignores provided context — fix: stronger system prompt ("only answer from the provided context"). 4) Chunk boundary problems: answer spans two chunks neither containing full context — fix: overlap in chunking.',follow:'How would you evaluate the quality of a RAG pipeline?'}
+  ]
+};
+
+// ==================== INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  // Initialize all section Q&As
+  Object.entries(sectionQs).forEach(([id, qs]) => makeQA(qs, id));
+  
+  // Initialize interview bank
+  filterBank('all');
+  
+  // Initialize confidence trackers
+  makeTracker([
+    'HashMap internals & rehashing','ConcurrentHashMap vs synchronized','equals/hashCode contract',
+    'Streams lazy evaluation','flatMap vs map','Optional correct usage',
+    'SOLID principles','Generics & wildcards','Records & sealed classes','Immutability patterns'
+  ], 'conf-java-core');
+  
+  makeTracker([
+    'Thread lifecycle states','Race condition vs visibility vs atomicity','volatile semantics',
+    'synchronized & intrinsic lock','ReentrantLock & tryLock','ReadWriteLock',
+    'CompletableFuture chaining','thenApply vs thenCompose','ThreadPoolExecutor config','Deadlock detection & prevention'
+  ], 'conf-concurrency');
+  
+  makeTracker([
+    'Bean lifecycle 10 steps','AOP proxy & self-invocation','@Transactional propagation',
+    'Rollback rules','Constructor vs field injection','N+1 problem & fixes',
+    '@Async executor config','@Cacheable patterns','HikariCP tuning','Validation & exception handling'
+  ], 'conf-spring');
+  
+  makeTracker([
+    'Heap vs stack vs metaspace','GC generations (Eden, Survivor, Old)',
+    'G1GC: Young vs Mixed vs Full GC','GC tuning flags','Memory leak patterns',
+    'Heap dump capture & MAT analysis','Thread dump reading','Metaspace OOM causes'
+  ], 'conf-jvm');
+  
+  makeTracker([
+    'ACID properties','Isolation levels & read phenomena','Index types & B-tree internals',
+    'Composite index left-prefix rule','Oracle EXPLAIN PLAN reading',
+    'Optimistic vs pessimistic locking','HikariCP pool sizing','Query optimization'
+  ], 'conf-db');
+  
+  makeTracker([
+    'Kafka partition & ordering guarantee','Consumer groups','At-least-once vs exactly-once',
+    'Idempotent consumer pattern','Dead Letter Queue strategy','Outbox pattern',
+    'Producer reliability config','Consumer lag monitoring',
+    'CAP theorem CP vs AP','Saga orchestration vs choreography',
+    'Circuit breaker states & config'
+  ], 'conf-kafka');
+});
+</script>
+</body>
+</html>
